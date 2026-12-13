@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f9f8f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="영양제 체크" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <title>40대 여성 영양제 체크리스트</title>
+  <style>
+    :root {
+      --bg: #f9f8f6;
+      --surface: #ffffff;
+      --soft: #f2efe9;
+      --tint: #edf5f2;
+      --text: #1e2421;
+      --muted: #6e7772;
+      --light: #9ca49f;
+      --border: #e8e4dc;
+      --primary: #2d6a5a;
+      --primary-soft: #e4f0ec;
+      --warn-bg: #fef6e8;
+      --warn-text: #85520c;
+      --danger-bg: #fdeeee;
+      --danger-text: #9c2b2b;
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+      touch-action: manipulation;
+    }
+
+    button, input, select { font-family: inherit; color: inherit; }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Top Header */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Simple Segmented Tabs */
+    .tabs {
+      display: flex;
+      background: var(--soft);
+      padding: 3px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Date & Progress Strip */
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover { background: var(--soft); }
+
+    .date-text {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .today-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .today-chip.is-today {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .progress-info strong {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Compact Warning */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .alert.danger { background: var(--danger-bg); color: var(--danger-text); }
+    .alert.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+    /* Slot Group */
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slot-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .slot-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .meal-toggle {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--soft);
+      border: none;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .meal-toggle:hover { color: var(--primary); }
+
+    .text-btn {
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .text-btn:hover { background: var(--primary-soft); }
+
+    /* Single-Line Clean Checklist Row */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .item-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: all 0.15s;
+      overflow: hidden;
+    }
+
+    .item-wrap.checked {
+      background: var(--tint);
+      border-color: #cbe2da;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid #cfc9bf;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: transparent;
+      transition: all 0.15s;
+    }
+
+    .item-wrap.checked .box {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .item-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-name {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .item-wrap.checked .item-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-dose {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .info-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--light);
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-btn:hover {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .item-detail {
+      padding: 0 14px 12px 45px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-detail .tip { color: var(--primary); }
+    .item-detail .caution { color: var(--warn-text); }
+
+    /* Catalog Tab */
+    .presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill:hover, .pill.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search:focus { border-color: var(--primary); }
+
+    .cat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--soft);
+    }
+
+    .cat-row:last-child { border-bottom: none; }
+
+    .cat-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cat-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .slot-pill {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .slot-pill:hover { border-color: var(--primary); }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--light);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      line-height: 1;
+    }
+
+    .del-btn:hover {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 23px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #d7d2ca;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.18s;
+    }
+
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider:before { transform: translateX(17px); }
+
+    /* Quick Add */
+    .add-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .add-row input, .add-row select {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background: var(--bg);
+    }
+
+    .add-btn {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Calendar */
+    .cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-dow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--light);
+      padding-bottom: 4px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cal-cell.empty { border: none; background: transparent; cursor: default; }
+    .cal-cell.lvl-1 { background: #e1f1eb; border-color: #c7e5da; color: #1f4f42; }
+    .cal-cell.lvl-2 { background: #8ec5b3; border-color: #79b8a4; color: #ffffff; }
+    .cal-cell.lvl-3 { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .cal-cell.sel { box-shadow: 0 0 0 2px #c86d51; }
+
+    .foot-note {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--light);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .backup-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .link-btn.confirming {
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="title">🌿 데일리 영양제 체크</div>
+        <div class="subtitle">40대 여성 · 하루 2번 (공복 · 식후)</div>
+      </div>
+      <span id="streakPill" style="font-size:12.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:5px 10px;border-radius:999px;">🔥 0일 연속</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="today">오늘 체크</button>
+      <button class="tab" data-tab="catalog">영양제 선택 (<span id="catalogCount">20</span>)</button>
+      <button class="tab" data-tab="history">월간 기록</button>
+    </nav>
+
+    <!-- TAB 1: TODAY -->
+    <section id="tab-today">
+      <div class="card">
+        <div class="date-row">
+          <div class="date-nav">
+            <button class="nav-btn" id="btnPrevDay" aria-label="이전 날짜">‹</button>
+            <span class="date-text" id="dateLabel"></span>
+            <button class="nav-btn" id="btnNextDay" aria-label="다음 날짜">›</button>
+          </div>
+          <button class="today-chip" id="btnJumpToday">오늘</button>
+        </div>
+        <div class="progress-info">
+          <span id="progressText">0 / 0 완료</span>
+          <strong id="progressPct">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="alertBox"></div>
+      <div id="checklist"></div>
+    </section>
+
+    <!-- TAB 2: CATALOG -->
+    <section id="tab-catalog" class="hidden">
+      <div class="presets">
+        <button class="pill" data-preset="starter">기본+맞춤 8종</button>
+        <button class="pill" data-preset="minimal">초간단 4종</button>
+        <button class="pill" data-preset="boneSkin">피부·뼈 10종</button>
+        <button class="pill" data-preset="hormone">호르몬 11종</button>
+      </div>
+
+      <input type="text" id="searchInput" class="search" placeholder="영양제 검색 (예: 히알루론산, 이노시톨, 뼈, 수면...)" />
+
+      <div class="card" style="padding: 4px 8px;" id="catalogList"></div>
+
+      <div class="card">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">+ 직접 추가</div>
+        <form id="addForm" class="add-row">
+          <input id="newName" type="text" required placeholder="영양제 이름" style="flex:1.4;min-width:120px;" />
+          <input id="newDose" type="text" placeholder="용량 (1정)" style="width:92px;" />
+          <select id="newTiming">
+            <option value="empty">🌅 공복</option>
+            <option value="after_meal" selected>🍽️ 식후</option>
+          </select>
+          <button type="submit" class="add-btn">추가</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORY -->
+    <section id="tab-history" class="hidden">
+      <div class="card">
+        <div class="cal-head">
+          <button class="nav-btn" id="btnPrevMonth">‹</button>
+          <strong id="calMonthLabel" style="font-size:14.5px;"></strong>
+          <button class="nav-btn" id="btnNextMonth">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="backup-links">
+        <button class="link-btn" id="btnExport">백업 저장</button>
+        <label class="link-btn">백업 불러오기<input type="file" id="importFile" accept=".json" class="hidden" /></label>
+        <button class="link-btn" id="btnReset">초기화</button>
+      </div>
+    </section>
+
+    <div class="foot-note">
+      각 항목의 ⓘ 버튼을 누르면 효능과 주의사항을 볼 수 있어요.<br />
+      처방약(갑상선약·항응고제·당뇨약 등) 복용 시 전문의·약사와 상담하세요.
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "woman40_supplement_tracker_2x_v2";
+    const LEGACY_KEY = "woman40_supplement_tracker_v1";
+
+    const DEFAULT_SUPPLEMENTS = [
+      {
+        id: "probiotics",
+        name: "프로바이오틱스 (유산균)",
+        dosage: "1캡슐",
+        timing: "empty",
+        enabled: true,
+        benefits: "장·면역·질내 유익균 균형",
+        tip: "기상 직후 미지근한 물과 섭취",
+        caution: "항생제와는 2시간 이상 간격"
+      },
+      {
+        id: "hyaluronic",
+        name: "히알루론산",
+        dosage: "120~240mg",
+        timing: "empty",
+        enabled: true,
+        benefits: "피부 속 보습, 관절 윤활·안구 건조 보조",
+        tip: "충분한 물과 함께 섭취 (콜라겐·비타민C와 시너지)",
+        caution: "암 치료·병력 시 전문의 상담"
+      },
+      {
+        id: "inositol",
+        name: "이노시톨 (미오이노시톨)",
+        dosage: "2~4g",
+        timing: "empty",
+        enabled: true,
+        benefits: "혈당·인슐린 균형, 호르몬 밸런스·PMS·숙면 보조",
+        tip: "공복 물과 섭취 (속이 불편하면 식후 이동 가능)",
+        caution: "당뇨약 복용 시 저혈당 주의"
+      },
+      {
+        id: "collagen",
+        name: "저분자 콜라겐",
+        dosage: "1~2.5g",
+        timing: "empty",
+        enabled: false,
+        benefits: "피부 탄력·보습, 관절 연골 구성",
+        tip: "히알루론산·비타민C와 궁합 좋음",
+        caution: "생선 알레르기 확인 (피쉬 콜라겐)"
+      },
+      {
+        id: "iron",
+        name: "철분",
+        dosage: "15~30mg",
+        timing: "empty",
+        enabled: false,
+        benefits: "빈혈·생리량 과다 시 피로·어지러움 개선",
+        tip: "혈액검사(페리틴) 확인 후 공복 섭취",
+        caution: "커피·녹차·칼슘과 2시간 간격 필수"
+      },
+      {
+        id: "fiber",
+        name: "식이섬유 (차전자피)",
+        dosage: "3~5g",
+        timing: "empty",
+        enabled: false,
+        benefits: "배변 활동, 식후 혈당·콜레스테롤 관리",
+        tip: "물 250ml 이상과 식전 섭취",
+        caution: "다른 영양제와 1~2시간 간격 권장"
+      },
+      {
+        id: "vitB",
+        name: "활성형 비타민 B군",
+        dosage: "1정",
+        timing: "after_meal",
+        enabled: true,
+        benefits: "에너지 대사·피로 회복, 혈관·인지 관리",
+        tip: "점심 식후 추천 (저녁 섭취 시 수면 민감자 주의)",
+        caution: "노란 소변은 정상 현상"
+      },
+      {
+        id: "vitC",
+        name: "비타민 C",
+        dosage: "500~1,000mg",
+        timing: "after_meal",
+        enabled: true,
+        benefits: "항산화·면역, 콜라겐 합성 및 철분 흡수 촉진",
+        tip: "식후 섭취 시 위장 부담 최소화",
+        caution: "과다 섭취 시 속쓰림·설사 주의"
+      },
+      {
+        id: "vitD",
+        name: "비타민 D3 (+K2)",
+        dosage: "1,000~2,000IU",
+        timing: "after_meal",
+        enabled: true,
+        benefits: "골밀도 유지, 칼슘 흡수, 면역·기분 조절",
+        tip: "지용성! 지방이 있는 식사 직후 흡수율 UP",
+        caution: "항응고제(와파린) 복용 시 K2 확인"
+      },
+      {
+        id: "omega3",
+        name: "오메가-3 (rTG)",
+        dosage: "1,000mg",
+        timing: "after_meal",
+        enabled: true,
+        benefits: "혈행·중성지방 개선, 항염·안구건조 완화",
+        tip: "식사 직후 섭취 시 어취 감소 및 흡수 상승",
+        caution: "항응고제·수술 예정 시 의사 상담"
+      },
+      {
+        id: "magnesium",
+        name: "마그네슘",
+        dosage: "250~350mg",
+        timing: "after_meal",
+        enabled: true,
+        benefits: "근육·신경 이완, 눈 떨림·스트레스·숙면 도움",
+        tip: "글리시네이트·말레이트 형태는 위장 부담 적음",
+        caution: "신장 질환자는 전문의 상담"
+      },
+      {
+        id: "calcium",
+        name: "칼슘",
+        dosage: "300~500mg",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "40대 이후 골다공증 예방, 신경 안정",
+        tip: "식후 섭취 시 위산과 만나 흡수율 상승",
+        caution: "철분(공복)·갑상선약과 시간 분리 필수"
+      },
+      {
+        id: "coq10",
+        name: "코엔자임 Q10",
+        dosage: "100mg",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "세포 에너지·항산화·혈압 건강",
+        tip: "지용성이라 오메가-3와 함께 식후 섭취",
+        caution: "혈압약·항응고제 복용 시 상담"
+      },
+      {
+        id: "lutein",
+        name: "루테인 & 지아잔틴",
+        dosage: "10~20mg",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "황반 색소 유지, 눈 피로·노안 관리",
+        tip: "지용성 성분으로 식사 직후 섭취",
+        caution: "흡연자는 베타카로틴 고함량 피하기"
+      },
+      {
+        id: "zinc",
+        name: "아연",
+        dosage: "8~15mg",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "면역, 피부·모발, 호르몬 대사",
+        tip: "공복 시 메스꺼움 있어 반드시 식후 섭취",
+        caution: "장기 과다 복용 주의"
+      },
+      {
+        id: "creatine",
+        name: "크레아틴",
+        dosage: "3~5g",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "근감소증 예방, 근력 운동 회복·뇌 에너지",
+        tip: "식사 직후 충분한 물과 꾸준히 섭취",
+        caution: "신장 기능 저하 시 의사 상담"
+      },
+      {
+        id: "msm",
+        name: "MSM · 콘드로이친",
+        dosage: "1.5~2g",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "무릎·손가락 관절 불편감 및 염증 완화",
+        tip: "점심 식후 꾸준히 8주 이상 섭취",
+        caution: "저녁 섭취 시 일부 각성 가능"
+      },
+      {
+        id: "gla",
+        name: "감마리놀렌산 (달맞이꽃종자유)",
+        dosage: "240~300mg",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "PMS 완화, 갱년기 전조·피부 건조 개선",
+        tip: "지용성 오일로 식후 섭취",
+        caution: "항응고제 복용·호르몬 질환 시 상담"
+      },
+      {
+        id: "theanine",
+        name: "L-테아닌",
+        dosage: "200mg",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "스트레스 긴장 완화, 불안 완화·숙면 보조",
+        tip: "마그네슘과 함께 섭취 시 이완 시너지",
+        caution: "저혈압·혈압약 복용 시 주의"
+      },
+      {
+        id: "multivitamin",
+        name: "40대 여성 종합비타민",
+        dosage: "1정",
+        timing: "after_meal",
+        enabled: false,
+        benefits: "부족하기 쉬운 비타민·미네랄 전반 간편 보충",
+        tip: "알약 개수를 줄이고 싶을 때 기본 베이스",
+        caution: "단일제와 중복 함량 확인 필수"
+      }
+    ];
+
+    const PRESETS = {
+      minimal: ["probiotics", "vitD", "omega3", "magnesium"],
+      starter: ["probiotics", "hyaluronic", "inositol", "vitB", "vitC", "vitD", "omega3", "magnesium"],
+      boneSkin: ["probiotics", "hyaluronic", "collagen", "vitB", "vitC", "vitD", "omega3", "lutein", "magnesium", "calcium"],
+      hormone: ["probiotics", "inositol", "vitB", "coq10", "vitD", "omega3", "creatine", "magnesium", "calcium", "gla", "theanine"]
+    };
+
+    const normalizeTiming = t => (t === "empty" || t === "morning_empty") ? "empty" : "after_meal";
+
+    function mergeDefaults(saved) {
+      const list = saved.map(s => ({ ...s, timing: normalizeTiming(s.timing) }));
+      const ids = new Set(list.map(s => s.id));
+      DEFAULT_SUPPLEMENTS.forEach(def => {
+        if (!ids.has(def.id)) list.push(JSON.parse(JSON.stringify(def)));
+      });
+      return list;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.supplements)) {
+            return {
+              mealPref: parsed.mealPref || "lunch",
+              supplements: mergeDefaults(parsed.supplements),
+              logs: parsed.logs || {}
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        mealPref: "lunch",
+        supplements: JSON.parse(JSON.stringify(DEFAULT_SUPPLEMENTS)),
+        logs: {}
+      };
+    }
+
+    const toDateKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const parseKey = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+    const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return toDateKey(d); };
+    const fmtDate = k => {
+      const d = parseKey(k);
+      const dow = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+      const yr = d.getFullYear() !== new Date().getFullYear() ? `${d.getFullYear()}년 ` : "";
+      return `${yr}${d.getMonth() + 1}월 ${d.getDate()}일 (${dow})`;
+    };
+
+    let state = loadState();
+    let selectedDate = toDateKey(new Date());
+    let calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let expandedId = null;
+    let searchQuery = "";
+    let resetConfirmTimer = null;
+
+    const save = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    };
+    const enabledList = () => state.supplements.filter(s => s.enabled);
+    const dayLog = k => (state.logs[k] ||= { checkedIds: [], note: "" });
+
+    function completion(k) {
+      const list = enabledList();
+      if (!list.length) return { done: 0, total: 0, pct: 0 };
+      const set = new Set((state.logs[k] || {}).checkedIds || []);
+      const done = list.filter(s => set.has(s.id)).length;
+      return { done, total: list.length, pct: Math.round((done / list.length) * 100) };
+    }
+
+    function calcStreak() {
+      const today = toDateKey(new Date());
+      let cur = completion(today).pct >= 80 ? today : addDays(today, -1);
+      let streak = 0;
+      for (let i = 0; i < 365; i++) {
+        const c = completion(cur);
+        if (c.total > 0 && c.pct >= 80) { streak++; cur = addDays(cur, -1); }
+        else break;
+      }
+      return streak;
+    }
+
+    function getCriticalAlert(list) {
+      const map = new Map(list.map(s => [s.id, s]));
+      if (map.has("iron") && map.has("calcium") && map.get("iron").timing === map.get("calcium").timing) {
+        return { type: "danger", text: "🚨 철분과 칼슘이 같은 구간이에요. 철분은 공복, 칼슘은 식후로 나눠주세요." };
+      }
+      if (map.has("iron") && map.has("zinc") && map.get("iron").timing === map.get("zinc").timing) {
+        return { type: "danger", text: "🚨 철분과 아연이 같은 구간이에요. 철분은 공복, 아연은 식후로 나눠주세요." };
+      }
+      if (map.has("fiber") && list.some(s => s.id !== "fiber" && s.timing === map.get("fiber").timing)) {
+        return { type: "warn", text: "⚠️ 식이섬유는 다른 영양제 흡수를 방해할 수 있어 1시간 이상 간격을 권장해요." };
+      }
+      if (state.mealPref === "dinner" && (map.get("vitB")?.timing === "after_meal" || map.get("vitD")?.timing === "after_meal")) {
+        return { type: "warn", text: "🌙 저녁 식후에 비타민 B군·D가 잠을 방해한다면 '점심 식후'로 바꿔보세요." };
+      }
+      return null;
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    function renderToday() {
+      const todayKey = toDateKey(new Date());
+      document.getElementById("dateLabel").textContent = fmtDate(selectedDate);
+      const jump = document.getElementById("btnJumpToday");
+      jump.textContent = selectedDate === todayKey ? "오늘" : "오늘로";
+      jump.classList.toggle("is-today", selectedDate === todayKey);
+
+      const { done, total, pct } = completion(selectedDate);
+      document.getElementById("progressText").textContent = total === 0 ? "영양제를 선택해 주세요" : `${done} / ${total} 완료`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("streakPill").textContent = `🔥 ${calcStreak()}일 연속`;
+
+      const list = enabledList();
+      const checked = new Set((state.logs[selectedDate] || {}).checkedIds || []);
+
+      // Show only 1 critical alert if needed (keeps UI super clean)
+      const alert = getCriticalAlert(list);
+      document.getElementById("alertBox").innerHTML = alert
+        ? `<div class="alert ${alert.type}">${alert.text}</div>`
+        : "";
+
+      const container = document.getElementById("checklist");
+      if (!list.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">선택된 영양제가 없습니다.<br><button class="text-btn" style="margin-top:8px;" onclick="switchTab('catalog')">영양제 선택하러 가기 →</button></div>`;
+        return;
+      }
+
+      const slots = [
+        { id: "empty", title: "🌅 공복", sub: "" },
+        { id: "after_meal", title: "🍽️ 식후", sub: state.mealPref === "lunch" ? "점심 식후" : "저녁 식후" }
+      ];
+
+      container.innerHTML = slots.map(slot => {
+        const items = list.filter(s => s.timing === slot.id);
+        if (!items.length) return "";
+        const slotDone = items.filter(s => checked.has(s.id)).length;
+        const allDone = slotDone === items.length;
+
+        return `
+          <div class="card">
+            <div class="slot-head">
+              <div class="slot-left">
+                <span class="slot-title">${slot.title}</span>
+                <span class="slot-count">${slotDone}/${items.length}</span>
+                ${slot.id === "after_meal" ? `<button class="meal-toggle" onclick="toggleMealPref()">${slot.sub} ⇄</button>` : ""}
+              </div>
+              <button class="text-btn" onclick="toggleSlot('${slot.id}', ${!allDone})">${allDone ? "해제" : "모두 체크"}</button>
+            </div>
+            <div class="list">
+              ${items.map(item => {
+                const isDone = checked.has(item.id);
+                const isOpen = expandedId === item.id;
+                return `
+                  <div class="item-wrap ${isDone ? "checked" : ""}">
+                    <div class="item-row" onclick="toggleCheck('${item.id}')">
+                      <div class="box">${isDone ? "✓" : ""}</div>
+                      <div class="item-main">
+                        <span class="item-name">${esc(item.name)}</span>
+                        <span class="item-dose">${esc(item.dosage)}</span>
+                      </div>
+                      <button class="info-btn" onclick="event.stopPropagation(); toggleDetail('${item.id}')" aria-label="정보 보기">ⓘ</button>
+                    </div>
+                    ${isOpen ? `
+                      <div class="item-detail">
+                        <div>${esc(item.benefits)}</div>
+                        ${item.tip ? `<div class="tip">💡 ${esc(item.tip)}</div>` : ""}
+                        ${item.caution ? `<div class="caution">⚠️ ${esc(item.caution)}</div>` : ""}
+                      </div>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCatalog() {
+      document.getElementById("catalogCount").textContent = state.supplements.length;
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = state.supplements
+        .filter(s => !q || `${s.name} ${s.benefits}`.toLowerCase().includes(q))
+        .sort((a, b) => {
+          if (!q) return 0;
+          const aName = a.name.toLowerCase().includes(q) ? 0 : 1;
+          const bName = b.name.toLowerCase().includes(q) ? 0 : 1;
+          return aName - bName;
+        });
+      const el = document.getElementById("catalogList");
+
+      if (!filtered.length) {
+        el.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(s => `
+        <div class="cat-row">
+          <div class="cat-info">
+            <div class="cat-name">${esc(s.name)} <span style="font-size:12px;font-weight:500;color:var(--light);">${esc(s.dosage)}</span></div>
+            <div class="cat-sub">${esc(s.benefits)}</div>
+          </div>
+          ${s.isCustom ? `<button class="del-btn" onclick="deleteCustom('${s.id}')" aria-label="삭제" title="직접 추가한 영양제 삭제">✕</button>` : ""}
+          <button class="slot-pill" onclick="flipTiming('${s.id}')" title="클릭해서 공복/식후 변경">
+            ${s.timing === "empty" ? "🌅 공복" : "🍽️ 식후"}
+          </button>
+          <label class="switch">
+            <input type="checkbox" ${s.enabled ? "checked" : ""} onchange="setEnabled('${s.id}', this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      `).join("");
+    }
+
+    function renderHistory() {
+      const y = calMonth.getFullYear();
+      const m = calMonth.getMonth();
+      document.getElementById("calMonthLabel").textContent = `${y}년 ${m + 1}월`;
+      const dows = ["일", "월", "화", "수", "목", "금", "토"];
+      const first = new Date(y, m, 1).getDay();
+      const days = new Date(y, m + 1, 0).getDate();
+
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < first; i++) html += `<div class="cal-cell empty"></div>`;
+      for (let day = 1; day <= days; day++) {
+        const k = toDateKey(new Date(y, m, day));
+        const { pct, done } = completion(k);
+        const lvl = (pct === 100 && done > 0) ? "lvl-3" : pct >= 50 ? "lvl-2" : done > 0 ? "lvl-1" : "";
+        html += `<div class="cal-cell ${lvl} ${k === selectedDate ? "sel" : ""}" onclick="jumpDate('${k}')">${day}</div>`;
+      }
+      document.getElementById("calGrid").innerHTML = html;
+    }
+
+    // Actions
+    function toggleCheck(id) {
+      const log = dayLog(selectedDate);
+      const i = log.checkedIds.indexOf(id);
+      if (i >= 0) log.checkedIds.splice(i, 1);
+      else log.checkedIds.push(id);
+      save();
+      renderToday();
+      if (i < 0 && completion(selectedDate).pct === 100) toast("🎉 오늘 영양제 모두 완료!");
+    }
+
+    function toggleSlot(slotId, check) {
+      const log = dayLog(selectedDate);
+      const set = new Set(log.checkedIds);
+      enabledList().filter(s => s.timing === slotId).forEach(s => check ? set.add(s.id) : set.delete(s.id));
+      log.checkedIds = Array.from(set);
+      save();
+      renderToday();
+      if (check) {
+        if (completion(selectedDate).pct === 100) toast("🎉 오늘 영양제 모두 완료!");
+        else toast(slotId === "empty" ? "🌅 공복 완료!" : "🍽️ 식후 완료!");
+      }
+    }
+
+    function toggleDetail(id) {
+      expandedId = expandedId === id ? null : id;
+      renderToday();
+    }
+
+    function toggleMealPref() {
+      state.mealPref = state.mealPref === "lunch" ? "dinner" : "lunch";
+      save();
+      renderToday();
+    }
+
+    function setEnabled(id, val) {
+      const s = state.supplements.find(x => x.id === id);
+      if (!s) return;
+      s.enabled = val;
+      save();
+      renderToday();
+    }
+
+    function flipTiming(id) {
+      const s = state.supplements.find(x => x.id === id);
+      if (!s) return;
+      s.timing = s.timing === "empty" ? "after_meal" : "empty";
+      save();
+      renderCatalog();
+      renderToday();
+      toast(`'${s.name}' → ${s.timing === "empty" ? "공복" : "식후"}으로 변경`);
+    }
+
+    function deleteCustom(id) {
+      const target = state.supplements.find(x => x.id === id && x.isCustom);
+      if (!target) return;
+      state.supplements = state.supplements.filter(x => x.id !== id);
+      Object.values(state.logs).forEach(log => {
+        if (Array.isArray(log.checkedIds)) {
+          log.checkedIds = log.checkedIds.filter(cid => cid !== id);
+        }
+      });
+      if (expandedId === id) expandedId = null;
+      save();
+      renderCatalog();
+      renderToday();
+      toast(`'${target.name}' 삭제됨`);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      ["today", "catalog", "history"].forEach(t => document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name));
+      if (name === "today") renderToday();
+      if (name === "catalog") renderCatalog();
+      if (name === "history") renderHistory();
+    }
+
+    function jumpDate(k) {
+      selectedDate = k;
+      switchTab("today");
+    }
+
+    // Listeners
+    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("btnPrevDay").addEventListener("click", () => { selectedDate = addDays(selectedDate, -1); renderToday(); });
+    document.getElementById("btnNextDay").addEventListener("click", () => { selectedDate = addDays(selectedDate, 1); renderToday(); });
+    document.getElementById("btnJumpToday").addEventListener("click", () => { selectedDate = toDateKey(new Date()); renderToday(); });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const ids = new Set(PRESETS[btn.dataset.preset]);
+        state.supplements.forEach(s => { if (!s.isCustom) s.enabled = ids.has(s.id); });
+        save();
+        renderCatalog();
+        renderToday();
+        toast("프리셋 적용 완료");
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderCatalog(); });
+
+    document.getElementById("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      if (!name) return;
+      state.supplements.unshift({
+        id: "custom_" + Date.now(),
+        name,
+        dosage: document.getElementById("newDose").value.trim() || "1정",
+        timing: document.getElementById("newTiming").value,
+        enabled: true,
+        benefits: "직접 추가한 영양제",
+        tip: "",
+        caution: "",
+        isCustom: true
+      });
+      save();
+      e.target.reset();
+      renderCatalog();
+      renderToday();
+      toast(`'${name}' 추가됨`);
+    });
+
+    document.getElementById("btnPrevMonth").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderHistory(); });
+    document.getElementById("btnNextMonth").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderHistory(); });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `영양제체크_${toDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("백업 파일 저장됨");
+    });
+
+    document.getElementById("importFile").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (!Array.isArray(p.supplements)) throw 0;
+          state = { mealPref: p.mealPref || "lunch", supplements: mergeDefaults(p.supplements), logs: p.logs || {} };
+          save(); renderToday(); renderCatalog(); renderHistory();
+          toast("복원 완료");
+        } catch { toast("올바른 백업 파일이 아닙니다"); }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      const btn = document.getElementById("btnReset");
+      if (!btn.classList.contains("confirming")) {
+        btn.classList.add("confirming");
+        btn.textContent = "한 번 더 누르면 초기화";
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          btn.classList.remove("confirming");
+          btn.textContent = "초기화";
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetConfirmTimer);
+      btn.classList.remove("confirming");
+      btn.textContent = "초기화";
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(LEGACY_KEY);
+      } catch (e) {}
+      state = loadState();
+      selectedDate = toDateKey(new Date());
+      expandedId = null;
+      renderToday(); renderCatalog(); renderHistory();
+      toast("초기화 완료");
+    });
+
+    renderToday();
+    renderCatalog();
+  </script>
+</body>
+</html>
