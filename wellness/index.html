@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="웰니스 체크" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <title>데일리 웰니스 루틴 체크리스트</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --soft: #efeae0;
+      --tint: #edf6f2;
+      --tint-border: #c5dfd6;
+      --text: #1c2420;
+      --muted: #65706a;
+      --light: #96a09a;
+      --border: #e6e0d5;
+
+      --primary: #2a6353;
+      --primary-dark: #1f4d40;
+      --primary-soft: #e3f1ec;
+
+      --accent: #c57834;
+      --accent-soft: #fdf2e4;
+
+      --spa: #4e6185;
+      --spa-soft: #edf1f8;
+      --spa-border: #cdd7ea;
+
+      --warn-bg: #fef5e6;
+      --warn-text: #8a500c;
+      --danger-bg: #fdeeee;
+      --danger-text: #9e2a2a;
+
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow-xs: 0 1px 3px rgba(28, 36, 32, 0.04);
+      --shadow-sm: 0 4px 14px rgba(28, 36, 32, 0.05);
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(52px, env(safe-area-inset-bottom));
+      touch-action: manipulation;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2a6353 0%, #3d816d 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 3px 10px rgba(42, 99, 83, 0.22);
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .streak-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid #f5dfc3;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: var(--soft);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      gap: 3px;
+    }
+
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(28, 36, 32, 0.07);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card.spa-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      border-color: var(--spa-border);
+    }
+
+    /* Hero Summary Card */
+    .date-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s;
+    }
+
+    .nav-btn:hover { background: var(--soft); }
+
+    .date-text {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .today-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .today-chip.is-today {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .hero-progress {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 64px;
+      height: 64px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--soft);
+      stroke-width: 6.5;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 6.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .hero-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-status {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .hero-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    .status-badge.done {
+      background: var(--spa-soft);
+      color: var(--spa);
+    }
+
+    /* Section Header */
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slot-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .slot-count {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .slot-count.spa {
+      color: var(--spa);
+      background: var(--spa-soft);
+    }
+
+    .text-btn {
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 7px;
+      transition: background 0.14s;
+    }
+
+    .text-btn:hover { background: var(--primary-soft); }
+
+    /* Checklist Items */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-wrap {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      transition: all 0.16s ease;
+      overflow: hidden;
+    }
+
+    .item-wrap.checked {
+      background: var(--tint);
+      border-color: var(--tint-border);
+    }
+
+    .item-wrap.partial {
+      background: #fcfaf4;
+      border-color: #e6d7bd;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .box {
+      width: 23px;
+      height: 23px;
+      margin-top: 1px;
+      border-radius: 7px;
+      border: 2px solid #cdc6ba;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: transparent;
+      transition: all 0.16s ease;
+    }
+
+    .item-wrap.checked .box {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .item-wrap.partial .box {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .item-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .item-wrap.checked .item-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    .tag.challenge {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .tag.done-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Sub-controls inside item (Flaxseed meals / Brazil nuts) */
+    .sub-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .mini-chip {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mini-chip.on {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .goal-switch {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--light);
+      cursor: pointer;
+      padding: 3px 5px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    .goal-switch:hover {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .selenium-note {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--warn-text);
+      margin-left: 2px;
+    }
+
+    .info-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--light);
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s;
+    }
+
+    .info-btn:hover, .info-btn.open {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .item-detail {
+      padding: 0 14px 13px 46px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.06);
+      padding-top: 10px;
+      margin-top: -2px;
+    }
+
+    .detail-benefit { color: var(--text); line-height: 1.55; }
+    .detail-science { color: var(--primary); font-weight: 600; }
+    .detail-tip { color: var(--muted); }
+    .detail-caution { color: var(--warn-text); font-weight: 600; }
+
+    /* Weekly Epsom Footbath Card */
+    .week-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .week-day {
+      border: 1px solid var(--spa-border);
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .week-day:hover { background: var(--spa-soft); }
+
+    .week-day.selected {
+      box-shadow: 0 0 0 2px var(--spa);
+    }
+
+    .week-day.done {
+      background: var(--spa);
+      border-color: var(--spa);
+      color: #ffffff;
+    }
+
+    .week-dow {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.75;
+    }
+
+    .week-mark {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .spa-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spa-btn {
+      flex: 1;
+      border: 1.5px solid var(--spa);
+      background: #ffffff;
+      color: var(--spa);
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .spa-btn.done {
+      background: var(--spa);
+      color: #ffffff;
+    }
+
+    .spa-btn:hover { opacity: 0.92; }
+
+    /* Daily Mood & Note */
+    .mood-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .mood-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .mood-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13px;
+      background: var(--bg);
+      outline: none;
+      resize: none;
+    }
+
+    .note-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Challenge Tab */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 440px) {
+      .challenge-grid { grid-template-columns: 1fr; }
+    }
+
+    .ch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ch-card.achieved {
+      border-color: var(--tint-border);
+      background: var(--tint);
+    }
+
+    .ch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ch-title {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .ch-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .ch-card.achieved .ch-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .ch-bar {
+      height: 7px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ch-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .ch-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Synergy & Guide */
+    .synergy-box {
+      background: var(--tint);
+      border: 1px solid var(--tint-border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .synergy-box strong { color: var(--primary-dark); }
+
+    /* Manage Habits / Custom Add */
+    .manage-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--soft);
+    }
+
+    .manage-row:last-child { border-bottom: none; }
+
+    .manage-info { flex: 1; min-width: 0; }
+    .manage-name { font-size: 13.5px; font-weight: 700; }
+    .manage-sub { font-size: 11.5px; color: var(--muted); }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 23px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #d7d2ca;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.18s;
+    }
+
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider:before { transform: translateX(17px); }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--light);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .del-btn:hover { background: var(--danger-bg); color: var(--danger-text); }
+
+    .add-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .add-row input, .add-row select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background: var(--bg);
+    }
+
+    .add-btn {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Calendar Tab */
+    .cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-dow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--light);
+      padding-bottom: 4px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s;
+    }
+
+    .cal-cell:hover:not(.empty) { transform: scale(1.03); }
+    .cal-cell.empty { border: none; background: transparent; cursor: default; }
+    .cal-cell.lvl-1 { background: #e1f1eb; border-color: #c7e5da; color: #1f4f42; }
+    .cal-cell.lvl-2 { background: #8ac2b0; border-color: #77b5a1; color: #ffffff; }
+    .cal-cell.lvl-3 { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .cal-cell.sel { box-shadow: 0 0 0 2px var(--accent); }
+
+    .cal-spa-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--spa);
+      position: absolute;
+      bottom: 4px;
+    }
+
+    .cal-cell.lvl-2 .cal-spa-dot,
+    .cal-cell.lvl-3 .cal-spa-dot {
+      background: #dce8ff;
+    }
+
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .legend-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .day-preview {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--soft);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .backup-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .link-btn.confirming {
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    .foot-note {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: var(--light);
+      text-align: center;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🍋</div>
+        <div>
+          <div class="title">데일리 웰니스 루틴</div>
+          <div class="subtitle">매일 6가지 자연 습관 · 매주 1회 족욕</div>
+        </div>
+      </div>
+      <span id="streakPill" class="streak-pill">🔥 0일 연속</span>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="today" role="tab" aria-selected="true">오늘 체크</button>
+      <button class="tab" data-tab="challenges" role="tab" aria-selected="false">챌린지 · 가이드</button>
+      <button class="tab" data-tab="history" role="tab" aria-selected="false">월간 기록</button>
+    </nav>
+
+    <!-- TAB 1: TODAY -->
+    <section id="tab-today">
+      <div class="card">
+        <div class="date-row">
+          <div class="date-nav">
+            <button class="nav-btn" id="btnPrevDay" aria-label="이전 날짜">‹</button>
+            <span class="date-text" id="dateLabel"></span>
+            <button class="nav-btn" id="btnNextDay" aria-label="다음 날짜">›</button>
+          </div>
+          <button class="today-chip" id="btnJumpToday">오늘</button>
+        </div>
+
+        <div class="hero-progress">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 64 64">
+              <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+              <circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+            </svg>
+            <div class="ring-label" id="ringPct">0%</div>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-status" id="heroStatus">오늘 루틴을 시작해 보세요</div>
+            <div class="hero-sub">
+              <span id="heroCount">데일리 0 / 6 완료</span>
+              <span id="heroWeeklyBadge" class="status-badge">🛁 이번 주 족욕 전</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="checklistContainer"></div>
+
+      <!-- Weekly Epsom Salt Footbath Card -->
+      <div id="weeklyCardContainer"></div>
+
+      <!-- Daily Condition & Note -->
+      <div class="card">
+        <div class="slot-head" style="margin-bottom:8px;">
+          <span class="slot-title">📝 오늘의 컨디션 메모</span>
+          <span id="noteSavedLabel" style="font-size:11.5px;color:var(--light);">자동 저장</span>
+        </div>
+        <div class="mood-row" id="moodRow"></div>
+        <textarea id="dayNote" class="note-input" rows="2" placeholder="오늘 몸의 변화나 간단한 메모를 남겨보세요 (예: 레몬물 후 속이 편함, 잠을 푹 잠)"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 2: CHALLENGES & GUIDE -->
+    <section id="tab-challenges" class="hidden">
+      <div class="synergy-box">
+        <strong>🌿 영양 흡수 시너지 & 안전 핵심</strong><br />
+        • <strong>비타민 C + 식물성 철분</strong>: 키위(64mg)·레몬물의 비타민 C는 짙은 잎채소 속 비헴철 흡수를 높여 피로 완화에 시너지를 줍니다 (NIH ODS).<br />
+        • <strong>셀레늄 적정량</strong>: 브라질너트 1알에는 셀레늄이 68~91µg 들어 있어 <strong>하루 2알(약 136~182µg)</strong>을 지키면 성인 상한섭취량(400µg)을 안전하게 지킬 수 있어요.
+      </div>
+
+      <div style="font-size:14px;font-weight:800;margin:4px 2px 8px;">🎯 목표 기간 챌린지</div>
+      <div class="challenge-grid" id="challengeGrid"></div>
+
+      <div class="mini-stats" id="otherStats"></div>
+
+      <div class="card">
+        <div class="slot-head" style="margin-bottom:6px;">
+          <span class="slot-title">⚙️ 루틴 항목 관리</span>
+          <span style="font-size:11.5px;color:var(--muted);">체크리스트 표시 설정</span>
+        </div>
+        <div id="manageList"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">+ 나만의 루틴 직접 추가</div>
+        <form id="addForm" class="add-row">
+          <input id="newName" type="text" required placeholder="루틴 이름 (예: 물 2L 마시기)" style="flex:1.5;min-width:140px;" />
+          <input id="newSub" type="text" placeholder="분량/기준" style="width:100px;" />
+          <select id="newSlot">
+            <option value="morning">🌅 아침 시작</option>
+            <option value="meal">🍽️ 식사 루틴</option>
+            <option value="afternoon" selected>☀️ 오후 · 데일리</option>
+          </select>
+          <button type="submit" class="add-btn">추가</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORY -->
+    <section id="tab-history" class="hidden">
+      <div class="mini-stats" id="monthStats"></div>
+
+      <div class="card">
+        <div class="cal-head">
+          <button class="nav-btn" id="btnPrevMonth" aria-label="이전 달">‹</button>
+          <strong id="calMonthLabel" style="font-size:14.5px;"></strong>
+          <button class="nav-btn" id="btnNextMonth" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <div class="legend-group">
+            <span>달성률</span>
+            <span class="swatch" style="background:var(--bg);border:1px solid var(--border);"></span>
+            <span class="swatch" style="background:#e1f1eb;"></span>
+            <span class="swatch" style="background:#8ac2b0;"></span>
+            <span class="swatch" style="background:var(--primary);"></span>
+          </div>
+          <div class="legend-group">
+            <span class="swatch" style="width:7px;height:7px;border-radius:50%;background:var(--spa);"></span>
+            <span>엡솜염 족욕한 날</span>
+          </div>
+        </div>
+        <div class="day-preview" id="calDayPreview"></div>
+      </div>
+
+      <div class="backup-links">
+        <button class="link-btn" id="btnExport">백업 저장 (JSON)</button>
+        <label class="link-btn">백업 불러오기<input type="file" id="importFile" accept=".json" class="hidden" /></label>
+        <button class="link-btn" id="btnReset">초기화</button>
+      </div>
+    </section>
+
+    <div class="foot-note">
+      각 항목의 ⓘ 버튼을 누르면 상세 효능과 NIH ODS 참고 정보를 확인할 수 있어요.<br />
+      모든 체크 기록은 현재 기기 브라우저에만 안전하게 저장됩니다.
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "daily_wellness_7_routine_v1";
+
+    const DEFAULT_HABITS = [
+      {
+        id: "lemon_water",
+        num: 3,
+        emoji: "🍋",
+        name: "커피 전에 따뜻한 레몬물 마시기",
+        shortName: "따뜻한 레몬물",
+        dose: "커피 전 1잔",
+        slot: "morning",
+        type: "daily",
+        enabled: true,
+        challengeDays: 14,
+        challengeLabel: "2주(14일) 챌린지",
+        tags: ["간 해독 경로", "더부룩함 감소", "수분 보충"],
+        benefit: "2주 동안 커피보다 레몬물을 먼저 마시면 간의 해독 경로가 활성화되고, 그 덕에 커피로 인한 더부룩함도 줄어듭니다. 상쾌하게 수분을 보충하는 좋은 시작입니다.",
+        science: "아침 첫 수분 보충으로 위장 부담을 줄이고 카페인 자극 전 몸을 부드럽게 깨워줍니다.",
+        tip: "너무 뜨겁지 않은 따뜻한 물에 생레몬즙을 짜서 마시고, 치아 보호를 위해 맹물로 가볍게 헹구세요.",
+        caution: "위산 역류나 속쓰림이 심한 날에는 레몬 양을 줄여 연하게 마시세요."
+      },
+      {
+        id: "kiwi",
+        num: 4,
+        emoji: "🥝",
+        name: "매일 아침 키위 1개 먹기",
+        shortName: "아침 키위 1개",
+        dose: "중간 크기 1개",
+        slot: "morning",
+        type: "daily",
+        enabled: true,
+        challengeDays: 10,
+        challengeLabel: "10일 챌린지",
+        tags: ["비타민 C 64mg", "콜라겐 생성"],
+        benefit: "10일 동안 아침에 키위를 먹으면 비타민 C 수치가 빠르게 오르고, 덕분에 콜라겐 생성도 자연스럽게 늘어납니다.",
+        science: "NIH ODS(미국 국립보건원 영양보충제국): 중간 크기 키위 1개에는 비타민 C가 64mg 들어 있으며, 비타민 C는 체내 콜라겐 합성에 필수적인 영양소입니다.",
+        tip: "반으로 잘라 숟가락으로 떠먹으면 간편하고, 같은 날 잎채소의 철분 흡수에도 도움을 줍니다.",
+        caution: "키위·라텍스 알레르기가 있다면 섭취에 주의하세요."
+      },
+      {
+        id: "flaxseed",
+        num: 5,
+        emoji: "🌾",
+        name: "매 끼니에 아마씨 한 숟갈 넣기",
+        shortName: "아마씨 한 숟갈",
+        dose: "끼니당 1숟갈",
+        slot: "meal",
+        type: "meals",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["식이섬유", "건강한 지방", "소화·항염"],
+        benefit: "아마씨는 식이섬유와 건강한 지방의 훌륭한 공급원입니다. 매일 식사에 한 숟갈씩 더하면 소화가 원활해지고, 몸속 염증 수치까지 낮아집니다.",
+        science: "식물성 오메가-3(ALA)와 수용성·불용성 식이섬유가 장 운동과 염증 조절을 돕습니다.",
+        tip: "통아마씨보다 분쇄(갈아둔) 아마씨를 밥·샐러드·요거트·국에 뿌려 먹으면 흡수율이 높아집니다.",
+        caution: "식이섬유가 풍부하므로 물을 충분히 함께 마셔주세요."
+      },
+      {
+        id: "leafy_greens",
+        num: 6,
+        emoji: "🥬",
+        name: "짙은 잎채소를 올리브유와 함께 먹기",
+        shortName: "잎채소 + 올리브유",
+        dose: "식사 1접시 + 오일",
+        slot: "meal",
+        type: "daily",
+        enabled: true,
+        challengeDays: 30,
+        challengeLabel: "한 달(30일) 챌린지",
+        tags: ["철분 흡수", "항산화", "피로감 완화"],
+        benefit: "잎채소에는 비타민과 미네랄, 항산화 성분이 풍부합니다. 한 달 동안 올리브유와 함께 먹으면 철분과 지용성 영양소 흡수율이 높아지고, 피로감도 완화됩니다.",
+        science: "NIH ODS: 비타민 C는 식물성 식품에 든 비헴철(비철)의 흡수를 높입니다. 올리브유에 레몬즙을 살짝 곁들이면 더욱 좋아요.",
+        tip: "시금치, 케일, 루꼴라, 청경채 등 짙은 녹색 잎채소에 엑스트라버진 올리브유를 둘러 드세요.",
+        caution: "항응고제(와파린 등) 복용 시 비타민 K 함량이 높은 잎채소 섭취량을 일정하게 유지하세요."
+      },
+      {
+        id: "pumpkin_seeds",
+        num: 2,
+        emoji: "🎃",
+        name: "매일 오후 호박씨 한 줌 먹기",
+        shortName: "호박씨 한 줌",
+        dose: "오후 한 줌 (약 25~30g)",
+        slot: "afternoon",
+        type: "daily",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["아연", "마그네슘", "호르몬·피부"],
+        benefit: "호박씨에는 아연과 마그네슘 같은 미네랄이 풍부합니다. 매일 오후 한 줌씩 먹으면 아연 섭취가 늘어나 호르몬 균형과 맑은 피부에 도움이 됩니다.",
+        science: "아연은 피부 재생과 호르몬 대사에, 마그네슘은 오후 피로와 신경 안정에 기여합니다.",
+        tip: "오후 3~4시 출출할 때 과자 대신 무염 볶은 호박씨를 천천히 씹어 드세요.",
+        caution: "견과·씨앗류는 열량이 높으니 '한 줌' 분량을 지키는 것이 좋습니다."
+      },
+      {
+        id: "brazil_nuts",
+        num: 7,
+        emoji: "🌰",
+        name: "매일 브라질너트 2알 먹기",
+        shortName: "브라질너트 2알",
+        dose: "정확히 2알",
+        slot: "afternoon",
+        type: "nuts",
+        enabled: true,
+        challengeDays: 30,
+        challengeLabel: "한 달(30일) 챌린지",
+        tags: ["셀레늄", "갑상선 기능", "에너지 안정"],
+        benefit: "한 달 동안 매일 브라질너트를 2알씩 먹으면 갑상선 기능이 좋아지고, 덕분에 하루 에너지 수준도 한결 안정됩니다.",
+        science: "NIH ODS: 브라질너트 1알에는 셀레늄이 약 68~91µg 들어 있어 2알만으로도 하루 권장량(55µg)을 충분히 채웁니다.",
+        tip: "아침이나 오후에 호박씨와 함께 정량을 미리 소분해 두면 과섭취를 막을 수 있어요.",
+        caution: "셀레늄이 매우 높아 많이 먹으면 성인 상한섭취량(400µg/일)을 넘을 수 있으니 하루 2알을 꼭 지켜주세요."
+      },
+      {
+        id: "epsom_footbath",
+        num: 1,
+        emoji: "🛁",
+        name: "매주 엡솜염 족욕하기",
+        shortName: "엡솜염 족욕",
+        dose: "주 1회 이상 · 15~20분",
+        slot: "weekly",
+        type: "weekly",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["마그네슘", "숙면", "긴장 풀기"],
+        benefit: "매주 따뜻한 엡솜염 물에 발을 담그면 마그네슘 보충과 이완에 도움이 되어 잠이 깊어집니다. 하루를 마무리하며 긴장을 푸는 소중한 휴식 시간이 됩니다.",
+        science: "따뜻한 족욕으로 말초 혈액순환이 원활해지고 부교감신경이 활성화되어 입면과 숙면에 긍정적입니다.",
+        tip: "38~40°C 따뜻한 물에 엡솜염을 풀어 15~20분 담근 뒤, 발을 잘 닦고 보습제를 바르세요.",
+        caution: "당뇨병성 신경병증, 발에 상처가 있거나 심한 하지정맥류가 있다면 너무 뜨거운 물은 피하세요."
+      }
+    ];
+
+    const MOODS = [
+      { id: "fresh", label: "✨ 상쾌함" },
+      { id: "calm", label: "🌿 편안함" },
+      { id: "energetic", label: "⚡ 활력" },
+      { id: "sleepy", label: "😴 피곤함" },
+      { id: "bloated", label: "🫧 더부룩함" }
+    ];
+
+    const MEAL_KEYS = [
+      { key: "breakfast", label: "아침" },
+      { key: "lunch", label: "점심" },
+      { key: "dinner", label: "저녁" }
+    ];
+
+    const SLOTS = [
+      { id: "morning", title: "🌅 아침 시작", subtitle: "기상 직후 · 커피 전" },
+      { id: "meal", title: "🍽️ 식사 루틴", subtitle: "매 끼니 · 식사와 함께" },
+      { id: "afternoon", title: "☀️ 오후 · 데일리", subtitle: "간식 · 하루 정량" }
+    ];
+
+    function mergeHabits(saved) {
+      const list = Array.isArray(saved) ? saved.map(h => ({ ...h })) : [];
+      const ids = new Set(list.map(h => h.id));
+      DEFAULT_HABITS.forEach(def => {
+        if (!ids.has(def.id)) list.push(JSON.parse(JSON.stringify(def)));
+      });
+      return list;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return {
+              flaxGoal: parsed.flaxGoal || 2,
+              habits: mergeHabits(parsed.habits),
+              logs: parsed.logs || {}
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        flaxGoal: 2,
+        habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)),
+        logs: {}
+      };
+    }
+
+    let state = loadState();
+
+    // Date helpers
+    const toDateKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const parseKey = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+    const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return toDateKey(d); };
+    const fmtDate = k => {
+      const d = parseKey(k);
+      const dow = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+      const yr = d.getFullYear() !== new Date().getFullYear() ? `${d.getFullYear()}년 ` : "";
+      return `${yr}${d.getMonth() + 1}월 ${d.getDate()}일 (${dow})`;
+    };
+
+    // Monday-based week keys for a given dateKey
+    function getWeekKeys(dateKey) {
+      const d = parseKey(dateKey);
+      const day = d.getDay(); // 0=Sun..6=Sat
+      const diffToMon = day === 0 ? -6 : 1 - day;
+      const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMon);
+      const keys = [];
+      for (let i = 0; i < 7; i++) {
+        const cur = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        keys.push(toDateKey(cur));
+      }
+      return keys;
+    }
+
+    let selectedDate = toDateKey(new Date());
+    let calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let expandedId = null;
+    let resetConfirmTimer = null;
+    let toastTimer = null;
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function ensureLog(k) {
+      if (!state.logs[k]) {
+        state.logs[k] = { checked: {}, flaxMeals: [], nutCount: 0, mood: "", note: "" };
+      }
+      const l = state.logs[k];
+      if (!l.checked) l.checked = {};
+      if (!Array.isArray(l.flaxMeals)) l.flaxMeals = [];
+      if (typeof l.nutCount !== "number") l.nutCount = 0;
+      if (typeof l.mood !== "string") l.mood = "";
+      if (typeof l.note !== "string") l.note = "";
+      return l;
+    }
+
+    const dailyHabits = () => state.habits.filter(h => h.enabled && h.type !== "weekly");
+    const weeklyHabit = () => state.habits.find(h => h.id === "epsom_footbath");
+
+    function isHabitDone(habit, dateKey) {
+      const log = state.logs[dateKey];
+      if (!log) return false;
+      if (habit.type === "meals") {
+        return (log.flaxMeals || []).length >= state.flaxGoal;
+      }
+      if (habit.type === "nuts") {
+        return (log.nutCount || 0) >= 2;
+      }
+      return Boolean(log.checked && log.checked[habit.id]);
+    }
+
+    function isHabitPartial(habit, dateKey) {
+      const log = state.logs[dateKey];
+      if (!log) return false;
+      if (habit.type === "meals") {
+        const n = (log.flaxMeals || []).length;
+        return n > 0 && n < state.flaxGoal;
+      }
+      if (habit.type === "nuts") {
+        return (log.nutCount || 0) === 1;
+      }
+      return false;
+    }
+
+    function dayCompletion(dateKey) {
+      const list = dailyHabits();
+      if (!list.length) return { done: 0, total: 0, pct: 0 };
+      const done = list.filter(h => isHabitDone(h, dateKey)).length;
+      return { done, total: list.length, pct: Math.round((done / list.length) * 100) };
+    }
+
+    function getWeekFootbathDays(dateKey) {
+      const weekKeys = getWeekKeys(dateKey);
+      return weekKeys.filter(k => Boolean(state.logs[k]?.checked?.epsom_footbath));
+    }
+
+    function calcStreak() {
+      const today = toDateKey(new Date());
+      let cur = dayCompletion(today).pct >= 80 ? today : addDays(today, -1);
+      let streak = 0;
+      for (let i = 0; i < 365; i++) {
+        const c = dayCompletion(cur);
+        if (c.total > 0 && c.pct >= 80) {
+          streak++;
+          cur = addDays(cur, -1);
+        } else break;
+      }
+      return streak;
+    }
+
+    function countCompletedDays(habit) {
+      return Object.keys(state.logs).filter(k => isHabitDone(habit, k)).length;
+    }
+
+    function countTotalFlaxMeals() {
+      return Object.values(state.logs).reduce((acc, l) => acc + ((l.flaxMeals || []).length), 0);
+    }
+
+    const esc = s => String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    /* ---------- RENDER TODAY ---------- */
+    function renderToday() {
+      const todayKey = toDateKey(new Date());
+      document.getElementById("dateLabel").textContent = fmtDate(selectedDate);
+      const jump = document.getElementById("btnJumpToday");
+      jump.textContent = selectedDate === todayKey ? "오늘" : "오늘로";
+      jump.classList.toggle("is-today", selectedDate === todayKey);
+
+      const { done, total, pct } = dayCompletion(selectedDate);
+      const circ = 2 * Math.PI * 26; // 163.36
+      const fg = document.getElementById("ringFg");
+      fg.style.strokeDasharray = circ.toFixed(2);
+      fg.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
+      document.getElementById("ringPct").textContent = `${pct}%`;
+
+      const statusEl = document.getElementById("heroStatus");
+      if (total === 0) statusEl.textContent = "활성화된 데일리 루틴이 없어요";
+      else if (pct === 100) statusEl.textContent = "🎉 오늘 데일리 루틴 완벽 달성!";
+      else if (pct >= 50) statusEl.textContent = "좋아요! 절반 이상 해냈어요";
+      else if (done > 0) statusEl.textContent = "좋은 시작이에요, 하나씩 챙겨봐요";
+      else statusEl.textContent = "오늘 루틴을 시작해 보세요";
+
+      document.getElementById("heroCount").textContent = `데일리 ${done} / ${total} 완료`;
+      document.getElementById("streakPill").textContent = `🔥 ${calcStreak()}일 연속`;
+
+      const weekDoneDays = getWeekFootbathDays(selectedDate);
+      const wBadge = document.getElementById("heroWeeklyBadge");
+      const epsom = weeklyHabit();
+      if (epsom && epsom.enabled) {
+        wBadge.classList.remove("hidden");
+        if (weekDoneDays.length > 0) {
+          wBadge.className = "status-badge done";
+          wBadge.textContent = `🛁 이번 주 족욕 완료 (${weekDoneDays.length}회)`;
+        } else {
+          wBadge.className = "status-badge";
+          wBadge.textContent = "🛁 이번 주 족욕 전";
+        }
+      } else {
+        wBadge.classList.add("hidden");
+      }
+
+      // Render daily slots
+      const list = dailyHabits();
+      const log = state.logs[selectedDate] || { checked: {}, flaxMeals: [], nutCount: 0, mood: "", note: "" };
+      const container = document.getElementById("checklistContainer");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:28px;">표시할 데일리 루틴이 없습니다.<br><button class="text-btn" style="margin-top:8px;" onclick="switchTab('challenges')">루틴 관리로 이동 →</button></div>`;
+      } else {
+        container.innerHTML = SLOTS.map(slot => {
+          const items = list.filter(h => h.slot === slot.id);
+          if (!items.length) return "";
+          const slotDone = items.filter(h => isHabitDone(h, selectedDate)).length;
+          const allDone = slotDone === items.length;
+
+          return `
+            <div class="card">
+              <div class="slot-head">
+                <div class="slot-left">
+                  <span class="slot-title">${slot.title}</span>
+                  <span class="slot-count">${slotDone}/${items.length}</span>
+                </div>
+                <button class="text-btn" onclick="toggleSlot('${slot.id}', ${!allDone})">${allDone ? "해제" : "모두 체크"}</button>
+              </div>
+              <div class="list">
+                ${items.map(h => renderHabitItem(h, log)).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Weekly Epsom Salt Footbath Card
+      const weeklyContainer = document.getElementById("weeklyCardContainer");
+      if (epsom && epsom.enabled) {
+        const weekKeys = getWeekKeys(selectedDate);
+        const dowLabels = ["월", "화", "수", "목", "금", "토", "일"];
+        const isTodayFootbath = Boolean(log.checked && log.checked.epsom_footbath);
+        const isOpen = expandedId === epsom.id;
+        weeklyContainer.innerHTML = `
+          <div class="card spa-card">
+            <div class="slot-head">
+              <div class="slot-left">
+                <span class="slot-title">🛁 주간 힐링 루틴 · 엡솜염 족욕</span>
+                <span class="slot-count spa">${weekDoneDays.length > 0 ? `이번 주 ${weekDoneDays.length}회 완료` : "주 1회 목표"}</span>
+              </div>
+              <button class="info-btn ${isOpen ? "open" : ""}" onclick="toggleDetail('${epsom.id}')" aria-label="엡솜염 족욕 정보">ⓘ</button>
+            </div>
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:2px;">
+              따뜻한 엡솜염 물에 발을 담그면 마그네슘 보충·숙면·하루 긴장 완화에 좋아요.
+            </div>
+            <div class="week-dots">
+              ${weekKeys.map((wk, idx) => {
+                const doneDay = Boolean(state.logs[wk]?.checked?.epsom_footbath);
+                const dNum = parseKey(wk).getDate();
+                return `
+                  <button class="week-day ${doneDay ? "done" : ""} ${wk === selectedDate ? "selected" : ""}"
+                    onclick="toggleFootbathOnDate('${wk}')"
+                    title="${fmtDate(wk)} 족욕 체크 토글">
+                    <div class="week-dow">${dowLabels[idx]}</div>
+                    <div class="week-mark">${doneDay ? "✓" : dNum}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="spa-action-row">
+              <button class="spa-btn ${isTodayFootbath ? "done" : ""}" onclick="toggleFootbathOnDate('${selectedDate}')">
+                ${isTodayFootbath ? "✓ 선택한 날 엡솜염 족욕 완료!" : "🛁 선택한 날 엡솜염 족욕 체크하기"}
+              </button>
+            </div>
+            ${isOpen ? `
+              <div class="item-detail" style="padding-left:4px;margin-top:10px;">
+                <div class="detail-benefit">${esc(epsom.benefit)}</div>
+                <div class="detail-science">🔬 ${esc(epsom.science)}</div>
+                <div class="detail-tip">💡 ${esc(epsom.tip)}</div>
+                <div class="detail-caution">⚠️ ${esc(epsom.caution)}</div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else {
+        weeklyContainer.innerHTML = "";
+      }
+
+      // Render Mood & Note
+      document.getElementById("moodRow").innerHTML = MOODS.map(m => `
+        <button class="mood-btn ${log.mood === m.id ? "active" : ""}" onclick="toggleMood('${m.id}')">${m.label}</button>
+      `).join("");
+      const noteEl = document.getElementById("dayNote");
+      if (document.activeElement !== noteEl) {
+        noteEl.value = log.note || "";
+      }
+    }
+
+    function renderHabitItem(h, log) {
+      const done = isHabitDone(h, selectedDate);
+      const partial = isHabitPartial(h, selectedDate);
+      const isOpen = expandedId === h.id;
+
+      let extraHtml = "";
+      if (h.type === "meals") {
+        const meals = log.flaxMeals || [];
+        extraHtml = `
+          <div class="sub-controls" onclick="event.stopPropagation()">
+            ${MEAL_KEYS.map(m => {
+              const on = meals.includes(m.key);
+              return `<button class="mini-chip ${on ? "on" : ""}" onclick="toggleFlaxMeal('${m.key}')">${on ? "✓ " : ""}${m.label}</button>`;
+            }).join("")}
+            <button class="goal-switch" onclick="cycleFlaxGoal()" title="일일 완료 기준 끼니 수 변경">완료 기준 ${state.flaxGoal}끼 ⇄</button>
+          </div>
+        `;
+      } else if (h.type === "nuts") {
+        const n = log.nutCount || 0;
+        const selText = n === 0 ? "1알당 68~91µg · 최대 2알"
+          : n === 1 ? "현재 약 68~91µg (1알 더!)"
+          : "약 136~182µg · 오늘 정량 완료 ✓";
+        extraHtml = `
+          <div class="sub-controls" onclick="event.stopPropagation()">
+            <button class="mini-chip ${n >= 1 ? "on" : ""}" onclick="setNutCount(${n >= 1 ? 0 : 1})">${n >= 1 ? "✓ " : ""}1알</button>
+            <button class="mini-chip ${n >= 2 ? "on" : ""}" onclick="setNutCount(${n >= 2 ? 1 : 2})">${n >= 2 ? "✓ " : ""}2알</button>
+            <span class="selenium-note">${selText}</span>
+          </div>
+        `;
+      }
+
+      const challengeCount = h.challengeDays > 0 ? countCompletedDays(h) : 0;
+      const challengeTag = h.challengeDays > 0
+        ? `<span class="tag ${challengeCount >= h.challengeDays ? "done-tag" : "challenge"}">${challengeCount >= h.challengeDays ? "🏆 " : "🎯 "}${Math.min(challengeCount, h.challengeDays)}/${h.challengeDays}일</span>`
+        : "";
+
+      const cautionBadge = h.id === "brazil_nuts"
+        ? `<span class="tag warn">⚠️ 과섭취 주의</span>`
+        : "";
+
+      return `
+        <div class="item-wrap ${done ? "checked" : partial ? "partial" : ""}">
+          <div class="item-row" onclick="toggleHabit('${h.id}')">
+            <div class="box">${done ? "✓" : partial ? "·" : ""}</div>
+            <div class="item-body">
+              <div class="item-top-line">
+                <span class="item-name">${h.emoji ? `${h.emoji} ` : ""}${esc(h.name)}</span>
+              </div>
+              <div class="item-meta-row">
+                <span class="tag">${esc(h.dose)}</span>
+                ${challengeTag}
+                ${cautionBadge}
+              </div>
+              ${extraHtml}
+            </div>
+            <button class="info-btn ${isOpen ? "open" : ""}" onclick="event.stopPropagation(); toggleDetail('${h.id}')" aria-label="상세 정보">ⓘ</button>
+          </div>
+          ${isOpen ? `
+            <div class="item-detail">
+              <div class="detail-benefit">${esc(h.benefit)}</div>
+              ${h.science ? `<div class="detail-science">🔬 ${esc(h.science)}</div>` : ""}
+              ${h.tip ? `<div class="detail-tip">💡 ${esc(h.tip)}</div>` : ""}
+              ${h.caution ? `<div class="detail-caution">⚠️ ${esc(h.caution)}</div>` : ""}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    /* ---------- RENDER CHALLENGES & GUIDE ---------- */
+    function renderChallenges() {
+      const challengeHabits = state.habits.filter(h => h.challengeDays > 0);
+      document.getElementById("challengeGrid").innerHTML = challengeHabits.map(h => {
+        const cnt = countCompletedDays(h);
+        const pct = Math.min(100, Math.round((cnt / h.challengeDays) * 100));
+        const achieved = cnt >= h.challengeDays;
+        return `
+          <div class="ch-card ${achieved ? "achieved" : ""}">
+            <div class="ch-head">
+              <span class="ch-title">${h.emoji} ${esc(h.shortName || h.name)}</span>
+              <span class="ch-badge">${achieved ? "달성 완료!" : `${cnt} / ${h.challengeDays}일`}</span>
+            </div>
+            <div class="ch-bar"><div class="ch-fill" style="width:${pct}%"></div></div>
+            <div class="ch-desc">${esc(h.tags ? h.tags.join(" · ") : h.benefit)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const pumpkin = state.habits.find(h => h.id === "pumpkin_seeds");
+      const epsom = weeklyHabit();
+      const pumpkinDays = pumpkin ? countCompletedDays(pumpkin) : 0;
+      const flaxTotal = countTotalFlaxMeals();
+      const epsomTotal = epsom ? countCompletedDays(epsom) : 0;
+
+      document.getElementById("otherStats").innerHTML = `
+        <div class="stat-box">
+          <div class="stat-val">${pumpkinDays}일</div>
+          <div class="stat-lbl">🎃 호박씨 누적</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${flaxTotal}끼</div>
+          <div class="stat-lbl">🌾 아마씨 총 섭취</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${epsomTotal}회</div>
+          <div class="stat-lbl">🛁 엡솜염 족욕</div>
+        </div>
+      `;
+
+      const slotNames = { morning: "아침 시작", meal: "식사 루틴", afternoon: "오후·데일리", weekly: "주간 루틴" };
+      document.getElementById("manageList").innerHTML = state.habits.map(h => `
+        <div class="manage-row">
+          <div class="manage-info">
+            <div class="manage-name">${h.emoji || "🌿"} ${esc(h.name)}</div>
+            <div class="manage-sub">${slotNames[h.slot] || "데일리"} · ${esc(h.dose)}</div>
+          </div>
+          ${h.isCustom ? `<button class="del-btn" onclick="deleteCustom('${h.id}')" title="삭제">✕</button>` : ""}
+          <label class="switch">
+            <input type="checkbox" ${h.enabled ? "checked" : ""} onchange="setHabitEnabled('${h.id}', this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      `).join("");
+    }
+
+    /* ---------- RENDER HISTORY ---------- */
+    function renderHistory() {
+      const y = calMonth.getFullYear();
+      const m = calMonth.getMonth();
+      document.getElementById("calMonthLabel").textContent = `${y}년 ${m + 1}월`;
+      const dows = ["일", "월", "화", "수", "목", "금", "토"];
+      const first = new Date(y, m, 1).getDay();
+      const days = new Date(y, m + 1, 0).getDate();
+
+      let perfectDays = 0;
+      let activeDays = 0;
+      let pctSum = 0;
+      let monthEpsom = 0;
+
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < first; i++) html += `<div class="cal-cell empty"></div>`;
+
+      for (let day = 1; day <= days; day++) {
+        const k = toDateKey(new Date(y, m, day));
+        const { pct, done } = dayCompletion(k);
+        const hasSpa = Boolean(state.logs[k]?.checked?.epsom_footbath);
+        if (hasSpa) monthEpsom++;
+        if (done > 0) { activeDays++; pctSum += pct; }
+        if (pct === 100 && done > 0) perfectDays++;
+
+        const lvl = (pct === 100 && done > 0) ? "lvl-3" : pct >= 50 ? "lvl-2" : done > 0 ? "lvl-1" : "";
+        html += `
+          <div class="cal-cell ${lvl} ${k === selectedDate ? "sel" : ""}" onclick="selectCalDate('${k}')">
+            <span>${day}</span>
+            ${hasSpa ? `<span class="cal-spa-dot" title="엡솜염 족욕 완료"></span>` : ""}
+          </div>
+        `;
+      }
+      document.getElementById("calGrid").innerHTML = html;
+
+      const avgPct = activeDays > 0 ? Math.round(pctSum / activeDays) : 0;
+      document.getElementById("monthStats").innerHTML = `
+        <div class="stat-box">
+          <div class="stat-val">${perfectDays}일</div>
+          <div class="stat-lbl">100% 완벽 달성</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${avgPct}%</div>
+          <div class="stat-lbl">기록일 평균 달성</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${monthEpsom}회</div>
+          <div class="stat-lbl">이달 엡솜염 족욕</div>
+        </div>
+      `;
+
+      // Selected day summary
+      const c = dayCompletion(selectedDate);
+      const log = state.logs[selectedDate];
+      const moodObj = MOODS.find(x => x.id === log?.mood);
+      const spaDone = Boolean(log?.checked?.epsom_footbath);
+      document.getElementById("calDayPreview").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong style="color:var(--text);">${fmtDate(selectedDate)}</strong>
+          <button class="text-btn" onclick="jumpDate('${selectedDate}')">이 날짜 체크하기 →</button>
+        </div>
+        <div>
+          데일리 ${c.done}/${c.total} 완료 (${c.pct}%)${spaDone ? " · 🛁 족욕 완료" : ""}${moodObj ? ` · ${moodObj.label}` : ""}
+        </div>
+        ${log?.note ? `<div style="margin-top:4px;color:var(--text);">"${esc(log.note)}"</div>` : ""}
+      `;
+    }
+
+    /* ---------- ACTIONS ---------- */
+    function checkAllDoneToast() {
+      const c = dayCompletion(selectedDate);
+      if (c.total > 0 && c.pct === 100) toast("🎉 오늘 6가지 데일리 루틴 모두 완료!");
+    }
+
+    function toggleHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      const log = ensureLog(selectedDate);
+      const wasDone = isHabitDone(h, selectedDate);
+
+      if (h.type === "meals") {
+        log.flaxMeals = wasDone ? [] : MEAL_KEYS.slice(0, state.flaxGoal).map(m => m.key);
+      } else if (h.type === "nuts") {
+        log.nutCount = wasDone ? 0 : 2;
+      } else {
+        log.checked[id] = !wasDone;
+      }
+      save();
+      renderToday();
+      if (!wasDone) checkAllDoneToast();
+    }
+
+    function toggleFlaxMeal(mealKey) {
+      const log = ensureLog(selectedDate);
+      const wasDone = log.flaxMeals.length >= state.flaxGoal;
+      const idx = log.flaxMeals.indexOf(mealKey);
+      if (idx >= 0) log.flaxMeals.splice(idx, 1);
+      else log.flaxMeals.push(mealKey);
+      save();
+      renderToday();
+      if (!wasDone && log.flaxMeals.length >= state.flaxGoal) {
+        toast("🌾 오늘 아마씨 목표 달성!");
+        checkAllDoneToast();
+      }
+    }
+
+    function cycleFlaxGoal() {
+      state.flaxGoal = state.flaxGoal === 3 ? 1 : state.flaxGoal + 1;
+      save();
+      renderToday();
+      toast(`아마씨 완료 기준을 하루 ${state.flaxGoal}끼로 설정했어요`);
+    }
+
+    function setNutCount(count) {
+      const log = ensureLog(selectedDate);
+      const prev = log.nutCount || 0;
+      log.nutCount = Math.max(0, Math.min(2, count));
+      save();
+      renderToday();
+      if (prev < 2 && log.nutCount === 2) {
+        toast("🌰 브라질너트 2알 정량 완료! (셀레늄 적정량)");
+        checkAllDoneToast();
+      }
+    }
+
+    function toggleFootbathOnDate(dateKey) {
+      const log = ensureLog(dateKey);
+      const next = !log.checked.epsom_footbath;
+      log.checked.epsom_footbath = next;
+      save();
+      renderToday();
+      if (next) toast("🛁 엡솜염 족욕 완료! 편안한 밤 되세요");
+    }
+
+    function toggleSlot(slotId, check) {
+      const log = ensureLog(selectedDate);
+      dailyHabits().filter(h => h.slot === slotId).forEach(h => {
+        if (h.type === "meals") {
+          log.flaxMeals = check ? MEAL_KEYS.slice(0, state.flaxGoal).map(m => m.key) : [];
+        } else if (h.type === "nuts") {
+          log.nutCount = check ? 2 : 0;
+        } else {
+          log.checked[h.id] = check;
+        }
+      });
+      save();
+      renderToday();
+      if (check) checkAllDoneToast();
+    }
+
+    function toggleDetail(id) {
+      expandedId = expandedId === id ? null : id;
+      renderToday();
+    }
+
+    function toggleMood(moodId) {
+      const log = ensureLog(selectedDate);
+      log.mood = log.mood === moodId ? "" : moodId;
+      save();
+      renderToday();
+    }
+
+    function setHabitEnabled(id, val) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      h.enabled = val;
+      save();
+      renderChallenges();
+      renderToday();
+    }
+
+    function deleteCustom(id) {
+      const target = state.habits.find(x => x.id === id && x.isCustom);
+      if (!target) return;
+      state.habits = state.habits.filter(x => x.id !== id);
+      save();
+      renderChallenges();
+      renderToday();
+      toast(`'${target.name}' 삭제됨`);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(b => {
+        const active = b.dataset.tab === name;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      ["today", "challenges", "history"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+      });
+      if (name === "today") renderToday();
+      if (name === "challenges") renderChallenges();
+      if (name === "history") renderHistory();
+    }
+
+    function selectCalDate(k) {
+      selectedDate = k;
+      renderHistory();
+    }
+
+    function jumpDate(k) {
+      selectedDate = k;
+      switchTab("today");
+    }
+
+    /* ---------- EVENT LISTENERS ---------- */
+    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("btnPrevDay").addEventListener("click", () => { selectedDate = addDays(selectedDate, -1); renderToday(); });
+    document.getElementById("btnNextDay").addEventListener("click", () => { selectedDate = addDays(selectedDate, 1); renderToday(); });
+    document.getElementById("btnJumpToday").addEventListener("click", () => { selectedDate = toDateKey(new Date()); renderToday(); });
+
+    let noteTimer = null;
+    document.getElementById("dayNote").addEventListener("input", e => {
+      const log = ensureLog(selectedDate);
+      log.note = e.target.value;
+      save();
+      const lbl = document.getElementById("noteSavedLabel");
+      lbl.textContent = "저장됨 ✓";
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => { lbl.textContent = "자동 저장"; }, 1200);
+    });
+
+    document.getElementById("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      if (!name) return;
+      const dose = document.getElementById("newSub").value.trim() || "매일 1회";
+      const slot = document.getElementById("newSlot").value;
+      state.habits.push({
+        id: "custom_" + Date.now(),
+        emoji: "🌿",
+        name,
+        shortName: name,
+        dose,
+        slot,
+        type: "daily",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["직접 추가"],
+        benefit: "직접 추가한 데일리 웰니스 루틴입니다.",
+        science: "",
+        tip: "",
+        caution: "",
+        isCustom: true
+      });
+      save();
+      e.target.reset();
+      renderChallenges();
+      renderToday();
+      toast(`'${name}' 루틴이 추가되었어요`);
+    });
+
+    document.getElementById("btnPrevMonth").addEventListener("click", () => {
+      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1);
+      renderHistory();
+    });
+    document.getElementById("btnNextMonth").addEventListener("click", () => {
+      calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1);
+      renderHistory();
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `웰니스루틴_${toDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("백업 파일이 저장되었어요");
+    });
+
+    document.getElementById("importFile").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (!p || !Array.isArray(p.habits)) throw 0;
+          state = {
+            flaxGoal: p.flaxGoal || 2,
+            habits: mergeHabits(p.habits),
+            logs: p.logs || {}
+          };
+          save();
+          renderToday();
+          renderChallenges();
+          renderHistory();
+          toast("백업 복원 완료!");
+        } catch {
+          toast("올바른 백업 파일이 아닙니다");
+        }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      const btn = document.getElementById("btnReset");
+      if (!btn.classList.contains("confirming")) {
+        btn.classList.add("confirming");
+        btn.textContent = "한 번 더 누르면 초기화";
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          btn.classList.remove("confirming");
+          btn.textContent = "초기화";
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetConfirmTimer);
+      btn.classList.remove("confirming");
+      btn.textContent = "초기화";
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = loadState();
+      selectedDate = toDateKey(new Date());
+      expandedId = null;
+      renderToday();
+      renderChallenges();
+      renderHistory();
+      toast("기록이 초기화되었어요");
+    });
+
+    // Initial render
+    renderToday();
+  </script>
+</body>
+</html>
