@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon-180.png" />
-  <title>데일리 웰니스 루틴 체크리스트</title>
+  <title>데일리 웰니스 · 저속노화 루틴 체크리스트</title>
   <style>
     :root {
       --bg: #f7f5f0;
@@ -30,9 +30,17 @@
       --accent: #c57834;
       --accent-soft: #fdf2e4;
 
+      --rose: #9c4d63;
+      --rose-soft: #faf0f3;
+      --rose-border: #ebd1d8;
+
       --spa: #4e6185;
       --spa-soft: #edf1f8;
       --spa-border: #cdd7ea;
+
+      --glute: #b85d38;
+      --glute-soft: #fdf0ea;
+      --glute-border: #f0d3c6;
 
       --warn-bg: #fef5e6;
       --warn-text: #8a500c;
@@ -40,9 +48,7 @@
       --danger-text: #9e2a2a;
 
       --radius: 18px;
-      --radius-sm: 12px;
       --shadow-xs: 0 1px 3px rgba(28, 36, 32, 0.04);
-      --shadow-sm: 0 4px 14px rgba(28, 36, 32, 0.05);
       --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Noto Sans KR", "Malgun Gothic", sans-serif;
     }
 
@@ -54,7 +60,7 @@
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding: max(18px, env(safe-area-inset-top)) 16px max(52px, env(safe-area-inset-bottom));
+      padding: max(18px, env(safe-area-inset-top)) 16px max(56px, env(safe-area-inset-bottom));
       touch-action: manipulation;
     }
 
@@ -95,7 +101,7 @@
     }
 
     .title {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.25;
@@ -124,7 +130,7 @@
       background: var(--soft);
       padding: 4px;
       border-radius: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 3px;
     }
 
@@ -147,6 +153,37 @@
       box-shadow: 0 2px 6px rgba(28, 36, 32, 0.07);
     }
 
+    /* Category Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
     /* Cards */
     .card {
       background: var(--surface);
@@ -160,6 +197,16 @@
     .card.spa-card {
       background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
       border-color: var(--spa-border);
+    }
+
+    .card.glute-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf7 100%);
+      border-color: var(--glute-border);
+    }
+
+    .card.body-check-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fdf8fa 100%);
+      border-color: var(--rose-border);
     }
 
     /* Hero Summary Card */
@@ -267,25 +314,25 @@
     }
 
     .hero-status {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .hero-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
+      gap: 3px;
+      font-size: 11px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -293,9 +340,14 @@
       color: var(--muted);
     }
 
-    .status-badge.done {
+    .status-badge.spa-done {
       background: var(--spa-soft);
       color: var(--spa);
+    }
+
+    .status-badge.glute-done {
+      background: var(--glute-soft);
+      color: var(--glute);
     }
 
     /* Section Header */
@@ -310,7 +362,7 @@
     .slot-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -329,10 +381,9 @@
       border-radius: 999px;
     }
 
-    .slot-count.spa {
-      color: var(--spa);
-      background: var(--spa-soft);
-    }
+    .slot-count.spa { color: var(--spa); background: var(--spa-soft); }
+    .slot-count.glute { color: var(--glute); background: var(--glute-soft); }
+    .slot-count.rose { color: var(--rose); background: var(--rose-soft); }
 
     .text-btn {
       border: none;
@@ -344,6 +395,7 @@
       padding: 4px 8px;
       border-radius: 7px;
       transition: background 0.14s;
+      white-space: nowrap;
     }
 
     .text-btn:hover { background: var(--primary-soft); }
@@ -438,7 +490,7 @@
     .item-meta-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       margin-top: 4px;
     }
@@ -452,22 +504,12 @@
       color: var(--muted);
     }
 
-    .tag.challenge {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .tag.challenge { background: var(--accent-soft); color: var(--accent); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .tag.done-tag { background: var(--primary-soft); color: var(--primary); }
+    .tag.rose-tag { background: var(--rose-soft); color: var(--rose); }
 
-    .tag.warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-    }
-
-    .tag.done-tag {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    /* Sub-controls inside item (Flaxseed meals / Brazil nuts) */
+    /* Sub-controls inside item */
     .sub-controls {
       display: flex;
       align-items: center;
@@ -514,10 +556,7 @@
       margin-left: auto;
     }
 
-    .goal-switch:hover {
-      background: var(--soft);
-      color: var(--text);
-    }
+    .goal-switch:hover { background: var(--soft); color: var(--text); }
 
     .selenium-note {
       font-size: 11.5px;
@@ -542,21 +581,16 @@
       transition: all 0.14s;
     }
 
-    .info-btn:hover, .info-btn.open {
-      background: var(--soft);
-      color: var(--text);
-    }
+    .info-btn:hover, .info-btn.open { background: var(--soft); color: var(--text); }
 
     .item-detail {
-      padding: 0 14px 13px 46px;
+      padding: 10px 14px 13px 46px;
       font-size: 12.5px;
       color: var(--muted);
       display: flex;
       flex-direction: column;
       gap: 5px;
-      border-top: 1px dashed rgba(0, 0, 0, 0.06);
-      padding-top: 10px;
-      margin-top: -2px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.07);
     }
 
     .detail-benefit { color: var(--text); line-height: 1.55; }
@@ -564,7 +598,43 @@
     .detail-tip { color: var(--muted); }
     .detail-caution { color: var(--warn-text); font-weight: 600; }
 
-    /* Weekly Epsom Footbath Card */
+    .step-guide-list {
+      margin: 4px 0 2px;
+      padding-left: 16px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .yt-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .yt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rose);
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.14s;
+    }
+
+    .yt-pill:hover {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    /* Weekly Grid (Epsom & Glute) */
     .week-dots {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -583,33 +653,21 @@
     }
 
     .week-day:hover { background: var(--spa-soft); }
+    .week-day.selected { box-shadow: 0 0 0 2px var(--spa); }
+    .week-day.done { background: var(--spa); border-color: var(--spa); color: #ffffff; }
 
-    .week-day.selected {
-      box-shadow: 0 0 0 2px var(--spa);
-    }
+    .week-day.glute-day { border-color: var(--glute-border); }
+    .week-day.glute-day:hover { background: var(--glute-soft); }
+    .week-day.glute-day.selected { box-shadow: 0 0 0 2px var(--glute); }
+    .week-day.glute-day.light { background: #f4cdb9; border-color: #e6b298; color: #5e2912; }
+    .week-day.glute-day.intense { background: var(--glute); border-color: var(--glute); color: #ffffff; }
 
-    .week-day.done {
-      background: var(--spa);
-      border-color: var(--spa);
-      color: #ffffff;
-    }
-
-    .week-dow {
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.75;
-    }
-
-    .week-mark {
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
+    .week-dow { font-size: 11px; font-weight: 700; opacity: 0.78; }
+    .week-mark { font-size: 13px; font-weight: 800; margin-top: 2px; }
 
     .spa-action-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
     }
 
@@ -618,20 +676,56 @@
       border: 1.5px solid var(--spa);
       background: #ffffff;
       color: var(--spa);
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 11px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.15s;
     }
 
-    .spa-btn.done {
-      background: var(--spa);
+    .spa-btn.done { background: var(--spa); color: #ffffff; }
+    .spa-btn:hover { opacity: 0.92; }
+
+    .glute-btn {
+      flex: 1;
+      border: 1.5px solid var(--glute-border);
+      background: #ffffff;
+      color: var(--glute);
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .glute-btn.active-light {
+      background: #f4cdb9;
+      border-color: #d99b7c;
+      color: #5e2912;
+    }
+
+    .glute-btn.active-intense {
+      background: var(--glute);
+      border-color: var(--glute);
       color: #ffffff;
     }
 
-    .spa-btn:hover { opacity: 0.92; }
+    .rose-btn {
+      flex: 1;
+      border: 1.5px solid var(--rose);
+      background: #ffffff;
+      color: var(--rose);
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .rose-btn.done { background: var(--rose); color: #ffffff; }
 
     /* Daily Mood & Note */
     .mood-row {
@@ -671,12 +765,9 @@
       resize: none;
     }
 
-    .note-input:focus {
-      border-color: var(--primary);
-      background: #ffffff;
-    }
+    .note-input:focus { border-color: var(--primary); background: #ffffff; }
 
-    /* Challenge Tab */
+    /* Challenge & Principles Tab */
     .challenge-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -698,10 +789,7 @@
       gap: 8px;
     }
 
-    .ch-card.achieved {
-      border-color: var(--tint-border);
-      background: var(--tint);
-    }
+    .ch-card.achieved { border-color: var(--tint-border); background: var(--tint); }
 
     .ch-head {
       display: flex;
@@ -710,10 +798,7 @@
       gap: 6px;
     }
 
-    .ch-title {
-      font-size: 13.5px;
-      font-weight: 800;
-    }
+    .ch-title { font-size: 13.5px; font-weight: 800; }
 
     .ch-badge {
       font-size: 11px;
@@ -725,10 +810,7 @@
       white-space: nowrap;
     }
 
-    .ch-card.achieved .ch-badge {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .ch-card.achieved .ch-badge { background: var(--primary); color: #ffffff; }
 
     .ch-bar {
       height: 7px;
@@ -744,41 +826,36 @@
       transition: width 0.3s ease;
     }
 
-    .ch-desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .ch-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
 
     .mini-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 12px;
+    }
+
+    @media (max-width: 440px) {
+      .mini-stats { grid-template-columns: repeat(2, 1fr); }
     }
 
     .stat-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 10px;
+      padding: 12px 8px;
       text-align: center;
     }
 
     .stat-val {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.2;
     }
 
-    .stat-lbl {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* Synergy & Guide */
     .synergy-box {
       background: var(--tint);
       border: 1px solid var(--tint-border);
@@ -792,6 +869,50 @@
 
     .synergy-box strong { color: var(--primary-dark); }
 
+    /* Principle Cards */
+    .principle-item {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      background: var(--surface);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: all 0.15s;
+    }
+
+    .principle-item.acked {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .p-check {
+      width: 21px;
+      height: 21px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 2px solid #cdc6ba;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: transparent;
+      cursor: pointer;
+    }
+
+    .principle-item.acked .p-check {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    .p-body { flex: 1; min-width: 0; }
+    .p-title { font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .p-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+
     /* Manage Habits / Custom Add */
     .manage-row {
       display: flex;
@@ -802,7 +923,6 @@
     }
 
     .manage-row:last-child { border-bottom: none; }
-
     .manage-info { flex: 1; min-width: 0; }
     .manage-name { font-size: 13.5px; font-weight: 700; }
     .manage-sub { font-size: 11.5px; color: var(--muted); }
@@ -853,11 +973,7 @@
 
     .del-btn:hover { background: var(--danger-bg); color: var(--danger-text); }
 
-    .add-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .add-row { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .add-row input, .add-row select {
       border: 1px solid var(--border);
@@ -923,19 +1039,25 @@
     .cal-cell.lvl-3 { background: var(--primary); border-color: var(--primary); color: #ffffff; }
     .cal-cell.sel { box-shadow: 0 0 0 2px var(--accent); }
 
-    .cal-spa-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--spa);
+    .cal-dots {
+      display: flex;
+      gap: 3px;
       position: absolute;
       bottom: 4px;
     }
 
-    .cal-cell.lvl-2 .cal-spa-dot,
-    .cal-cell.lvl-3 .cal-spa-dot {
-      background: #dce8ff;
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
     }
+
+    .cal-dot.spa { background: var(--spa); }
+    .cal-dot.glute-light { background: #e0916c; }
+    .cal-dot.glute-intense { background: #d64526; }
+
+    .cal-cell.lvl-2 .cal-dot.spa,
+    .cal-cell.lvl-3 .cal-dot.spa { background: #dce8ff; }
 
     .cal-legend {
       display: flex;
@@ -948,11 +1070,7 @@
       color: var(--muted);
     }
 
-    .legend-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .legend-group { display: flex; align-items: center; gap: 5px; }
 
     .swatch {
       width: 12px;
@@ -986,10 +1104,7 @@
       font-size: 12px;
     }
 
-    .link-btn.confirming {
-      color: var(--danger-text);
-      font-weight: 700;
-    }
+    .link-btn.confirming { color: var(--danger-text); font-weight: 700; }
 
     .foot-note {
       margin-top: 16px;
@@ -1025,10 +1140,10 @@
   <div class="wrap">
     <header class="top">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">🍋</div>
+        <div class="brand-icon" aria-hidden="true">🌿</div>
         <div>
-          <div class="title">데일리 웰니스 루틴</div>
-          <div class="subtitle">매일 6가지 자연 습관 · 매주 1회 족욕</div>
+          <div class="title">데일리 웰니스 · 저속노화</div>
+          <div class="subtitle">식습관 · 피부·림프 · 근력·자세·성대 통합 체크</div>
         </div>
       </div>
       <span id="streakPill" class="streak-pill">🔥 0일 연속</span>
@@ -1063,17 +1178,31 @@
           <div class="hero-meta">
             <div class="hero-status" id="heroStatus">오늘 루틴을 시작해 보세요</div>
             <div class="hero-sub">
-              <span id="heroCount">데일리 0 / 6 완료</span>
-              <span id="heroWeeklyBadge" class="status-badge">🛁 이번 주 족욕 전</span>
+              <span id="heroCount">데일리 0 / 10 완료</span>
+              <span id="heroGluteBadge" class="status-badge">🍑 둔근 0/6</span>
+              <span id="heroWeeklyBadge" class="status-badge">🛁 족욕 전</span>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Category Filter -->
+      <div class="filter-bar" role="group" aria-label="루틴 분류 필터">
+        <button class="filter-pill active" data-filter="all">전체 보기</button>
+        <button class="filter-pill" data-filter="nutrition">🥗 식습관 · 족욕</button>
+        <button class="filter-pill" data-filter="antiaging">✨ 피부·림프·근력·자세</button>
+      </div>
+
       <div id="checklistContainer"></div>
+
+      <!-- Weekly Glute Workout Card -->
+      <div id="gluteCardContainer"></div>
 
       <!-- Weekly Epsom Salt Footbath Card -->
       <div id="weeklyCardContainer"></div>
+
+      <!-- Weekly Body Volume Check Card -->
+      <div id="bodyCheckCardContainer"></div>
 
       <!-- Daily Condition & Note -->
       <div class="card">
@@ -1082,7 +1211,7 @@
           <span id="noteSavedLabel" style="font-size:11.5px;color:var(--light);">자동 저장</span>
         </div>
         <div class="mood-row" id="moodRow"></div>
-        <textarea id="dayNote" class="note-input" rows="2" placeholder="오늘 몸의 변화나 간단한 메모를 남겨보세요 (예: 레몬물 후 속이 편함, 잠을 푹 잠)"></textarea>
+        <textarea id="dayNote" class="note-input" rows="2" placeholder="오늘 몸의 변화나 간단한 메모를 남겨보세요 (예: 아침 림프 마사지 후 붓기 감소, 둔근 고강도 완료)"></textarea>
       </div>
     </section>
 
@@ -1099,6 +1228,17 @@
 
       <div class="mini-stats" id="otherStats"></div>
 
+      <!-- Anti-Aging Core Principles & YouTube Reference -->
+      <div class="card">
+        <div class="slot-head" style="margin-bottom:10px;">
+          <div class="slot-left">
+            <span class="slot-title">📌 저속노화 핵심 원칙 & 영상 가이드</span>
+            <span class="slot-count rose" id="principleCount">0/5</span>
+          </div>
+        </div>
+        <div class="list" id="principleList"></div>
+      </div>
+
       <div class="card">
         <div class="slot-head" style="margin-bottom:6px;">
           <span class="slot-title">⚙️ 루틴 항목 관리</span>
@@ -1114,8 +1254,10 @@
           <input id="newSub" type="text" placeholder="분량/기준" style="width:100px;" />
           <select id="newSlot">
             <option value="morning">🌅 아침 시작</option>
+            <option value="beauty">✨ 피부·아침 5분 림프</option>
             <option value="meal">🍽️ 식사 루틴</option>
             <option value="afternoon" selected>☀️ 오후 · 데일리</option>
+            <option value="body">🏃‍♀️ 자세·목소리 관리</option>
           </select>
           <button type="submit" class="add-btn">추가</button>
         </form>
@@ -1142,8 +1284,10 @@
             <span class="swatch" style="background:var(--primary);"></span>
           </div>
           <div class="legend-group">
-            <span class="swatch" style="width:7px;height:7px;border-radius:50%;background:var(--spa);"></span>
-            <span>엡솜염 족욕한 날</span>
+            <span class="swatch" style="width:7px;height:7px;border-radius:50%;background:#d64526;"></span>
+            <span>둔근</span>
+            <span class="swatch" style="width:7px;height:7px;border-radius:50%;background:var(--spa);margin-left:4px;"></span>
+            <span>족욕</span>
           </div>
         </div>
         <div class="day-preview" id="calDayPreview"></div>
@@ -1157,7 +1301,7 @@
     </section>
 
     <div class="foot-note">
-      각 항목의 ⓘ 버튼을 누르면 상세 효능과 NIH ODS 참고 정보를 확인할 수 있어요.<br />
+      각 항목의 ⓘ 버튼을 누르면 효능·NIH ODS 근거 및 유튜브 타임스탬프 영상을 바로 볼 수 있어요.<br />
       모든 체크 기록은 현재 기기 브라우저에만 안전하게 저장됩니다.
     </div>
   </div>
@@ -1166,11 +1310,20 @@
 
   <script>
     const STORAGE_KEY = "daily_wellness_7_routine_v1";
+    const YT_BASE = "https://www.youtube.com/watch?v=f1E4EpHMlO0&t=";
+
+    const LYMPH_STEPS = [
+      { key: "temporalis", label: "1. 측두근", desc: "귀 바로 위 손바닥만 한 근육을 꾹 잡아당기듯 눌러 풀기 (리프팅·두통 완화)", t: 734, ts: "12:14" },
+      { key: "ear_y", label: "2. Y자 림프", desc: "노폐물 배출을 돕기 위해 귀 앞 Y자 림프절을 부드럽게 쓸어주기", t: 779, ts: "12:59" },
+      { key: "jaw", label: "3. 턱 근육", desc: "턱을 앙다물었을 때 잡히는 딱딱한 근육 풀어주기 (침샘 분비·구강 건조 예방)", t: 801, ts: "13:21" },
+      { key: "jawline", label: "4. 귀밑~턱선", desc: "귀 뒤쪽 움푹 들어간 곳부터 턱 밑을 따라 쭉 누르며 쓸어 내리기", t: 829, ts: "13:49" }
+    ];
 
     const DEFAULT_HABITS = [
+      // --- Nutrition & Footbath (Existing 7) ---
       {
         id: "lemon_water",
-        num: 3,
+        group: "nutrition",
         emoji: "🍋",
         name: "커피 전에 따뜻한 레몬물 마시기",
         shortName: "따뜻한 레몬물",
@@ -1179,7 +1332,6 @@
         type: "daily",
         enabled: true,
         challengeDays: 14,
-        challengeLabel: "2주(14일) 챌린지",
         tags: ["간 해독 경로", "더부룩함 감소", "수분 보충"],
         benefit: "2주 동안 커피보다 레몬물을 먼저 마시면 간의 해독 경로가 활성화되고, 그 덕에 커피로 인한 더부룩함도 줄어듭니다. 상쾌하게 수분을 보충하는 좋은 시작입니다.",
         science: "아침 첫 수분 보충으로 위장 부담을 줄이고 카페인 자극 전 몸을 부드럽게 깨워줍니다.",
@@ -1188,7 +1340,7 @@
       },
       {
         id: "kiwi",
-        num: 4,
+        group: "nutrition",
         emoji: "🥝",
         name: "매일 아침 키위 1개 먹기",
         shortName: "아침 키위 1개",
@@ -1197,7 +1349,6 @@
         type: "daily",
         enabled: true,
         challengeDays: 10,
-        challengeLabel: "10일 챌린지",
         tags: ["비타민 C 64mg", "콜라겐 생성"],
         benefit: "10일 동안 아침에 키위를 먹으면 비타민 C 수치가 빠르게 오르고, 덕분에 콜라겐 생성도 자연스럽게 늘어납니다.",
         science: "NIH ODS(미국 국립보건원 영양보충제국): 중간 크기 키위 1개에는 비타민 C가 64mg 들어 있으며, 비타민 C는 체내 콜라겐 합성에 필수적인 영양소입니다.",
@@ -1205,8 +1356,53 @@
         caution: "키위·라텍스 알레르기가 있다면 섭취에 주의하세요."
       },
       {
+        id: "skin_coating",
+        group: "antiaging",
+        emoji: "💧",
+        name: "수분 크림 + 오일 '수분 차단(코팅)'하기",
+        shortName: "수분 차단 코팅",
+        dose: "세안 후 크림+오일",
+        slot: "beauty",
+        type: "daily",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["수분 증발 차단", "피부 장벽"],
+        benefit: "비싼 화장품에 의존하지 않고 피부 내부 수분이 날아가지 않도록 '차단(코팅)'하는 것이 핵심입니다. 수분 크림을 바른 뒤 오일을 살짝 도포하거나 크림과 오일을 섞어 발라주세요.",
+        science: "고가 화장품 속 유효 성분은 단백질 분자가 많아 피부 장벽을 통과하기 어렵습니다. 수분 보충 후 유분 코팅으로 증발을 막는 것이 훨씬 효과적입니다.",
+        tip: "오일은 1~2방울만 크림에 섞거나 마지막 단계에 얇게 눌러 흡수시키세요.",
+        caution: "트러블성 피부라면 가벼운 논코메도제닉 오일로 소량 테스트 후 사용하세요.",
+        videos: [
+          { label: "수분 차단 원리", t: 237, ts: "03:57" },
+          { label: "크림+오일 도포법", t: 306, ts: "05:06" }
+        ]
+      },
+      {
+        id: "lymph_massage",
+        group: "antiaging",
+        emoji: "💆‍♀️",
+        name: "아침 5분 얼굴·림프 관리 (귀 주변 4단계)",
+        shortName: "아침 5분 림프 관리",
+        dose: "귀 주변 4단계 · 5분",
+        slot: "beauty",
+        type: "steps",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["리프팅", "노폐물 배출", "침샘 자극"],
+        benefit: "크림+오일을 바른 미끄러운 상태에서 귀 주변을 중심으로 4단계를 풀어주면 얼굴 리프팅, 두통 완화, 림프 순환, 침샘 분비 촉진에 도움이 됩니다.",
+        science: "귀 주변 측두근·저작근(턱 근육)과 Y자 림프절을 부드럽게 이완하면 안면 긴장과 붓기가 빠르게 완화됩니다.",
+        tip: "마찰이 생기지 않도록 반드시 크림+오일을 바른 직후 미끄러운 상태에서 부드럽게 진행하세요.",
+        caution: "강하게 문지르면 피부 탄력에 부담이 될 수 있으니 지그시 누르듯 풀어주세요.",
+        videos: [
+          { label: "전체 시작", t: 723, ts: "12:03" },
+          { label: "1. 측두근", t: 734, ts: "12:14" },
+          { label: "2. Y자 림프", t: 779, ts: "12:59" },
+          { label: "3. 턱 근육", t: 801, ts: "13:21" },
+          { label: "4. 귀밑~턱선", t: 829, ts: "13:49" }
+        ]
+      },
+      {
         id: "flaxseed",
-        num: 5,
+        group: "nutrition",
         emoji: "🌾",
         name: "매 끼니에 아마씨 한 숟갈 넣기",
         shortName: "아마씨 한 숟갈",
@@ -1223,7 +1419,7 @@
       },
       {
         id: "leafy_greens",
-        num: 6,
+        group: "nutrition",
         emoji: "🥬",
         name: "짙은 잎채소를 올리브유와 함께 먹기",
         shortName: "잎채소 + 올리브유",
@@ -1232,7 +1428,6 @@
         type: "daily",
         enabled: true,
         challengeDays: 30,
-        challengeLabel: "한 달(30일) 챌린지",
         tags: ["철분 흡수", "항산화", "피로감 완화"],
         benefit: "잎채소에는 비타민과 미네랄, 항산화 성분이 풍부합니다. 한 달 동안 올리브유와 함께 먹으면 철분과 지용성 영양소 흡수율이 높아지고, 피로감도 완화됩니다.",
         science: "NIH ODS: 비타민 C는 식물성 식품에 든 비헴철(비철)의 흡수를 높입니다. 올리브유에 레몬즙을 살짝 곁들이면 더욱 좋아요.",
@@ -1241,7 +1436,7 @@
       },
       {
         id: "pumpkin_seeds",
-        num: 2,
+        group: "nutrition",
         emoji: "🎃",
         name: "매일 오후 호박씨 한 줌 먹기",
         shortName: "호박씨 한 줌",
@@ -1258,7 +1453,7 @@
       },
       {
         id: "brazil_nuts",
-        num: 7,
+        group: "nutrition",
         emoji: "🌰",
         name: "매일 브라질너트 2알 먹기",
         shortName: "브라질너트 2알",
@@ -1267,7 +1462,6 @@
         type: "nuts",
         enabled: true,
         challengeDays: 30,
-        challengeLabel: "한 달(30일) 챌린지",
         tags: ["셀레늄", "갑상선 기능", "에너지 안정"],
         benefit: "한 달 동안 매일 브라질너트를 2알씩 먹으면 갑상선 기능이 좋아지고, 덕분에 하루 에너지 수준도 한결 안정됩니다.",
         science: "NIH ODS: 브라질너트 1알에는 셀레늄이 약 68~91µg 들어 있어 2알만으로도 하루 권장량(55µg)을 충분히 채웁니다.",
@@ -1275,8 +1469,75 @@
         caution: "셀레늄이 매우 높아 많이 먹으면 성인 상한섭취량(400µg/일)을 넘을 수 있으니 하루 2알을 꼭 지켜주세요."
       },
       {
+        id: "posture_walk",
+        group: "antiaging",
+        emoji: "🧍‍♀️",
+        name: "바른 자세 · 날개뼈 쪼이기 & 활기찬 보행",
+        shortName: "바른 자세·보행",
+        dose: "수시 스트레칭 · 활기찬 걸음",
+        slot: "body",
+        type: "daily",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["라운드 숄더 교정", "날개뼈 쪼이기", "보행 속도"],
+        benefit: "바른 자세와 활기찬 보행 속도를 유지하면 전체적인 인상과 활력이 젊어집니다. 팔을 위로 쭉 올렸다가 팔꿈치를 뒤로 모으며 천장을 바라보는 동작으로 날개뼈 뒤쪽 근육을 수시로 쪼여주세요.",
+        science: "차렷 자세에서 손등이 앞을 보거나 손이 허벅지 앞쪽으로 말려 있다면 라운드 숄더·거북목 신호입니다.",
+        tip: "업무 중 1~2시간마다 일어나 10초씩 날개뼈를 모으고, 걸을 때는 평소보다 반 박자 경쾌하게 걸어보세요.",
+        caution: "어깨가 귀 쪽으로 올라가지 않도록 목과 승모근 긴장을 풀고 날개뼈 아래쪽을 모아주세요.",
+        videos: [
+          { label: "자세·보행 속도", t: 1301, ts: "21:41" },
+          { label: "라운드 숄더 체크", t: 1334, ts: "22:14" },
+          { label: "날개뼈 쪼이기 동작", t: 1369, ts: "22:49" }
+        ]
+      },
+      {
+        id: "vocal_humming",
+        group: "antiaging",
+        emoji: "🎵",
+        name: "목소리(성대) 노화 방지 '허밍'하기",
+        shortName: "성대 허밍",
+        dose: "매일 1~3분 흥얼거리기",
+        slot: "body",
+        type: "daily",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["성대 근탄성", "목소리 노화 예방"],
+        benefit: "성대 역시 점막 수분과 근탄성이 떨어지며 노화가 찾아옵니다. 입을 다물고 좋아하는 노래를 가볍게 흥얼거리는 허밍으로 성대 근육을 꾸준히 단련하세요.",
+        science: "부드러운 허밍 진동은 성대에 무리를 주지 않으면서 성대 근육을 활성화하고 맑은 발성을 유지하는 데 효과적입니다.",
+        tip: "샤워할 때, 집안일할 때, 산책할 때 좋아하는 노래 1곡만 입을 다물고 가볍게 흥얼거려 보세요.",
+        caution: "목이 건조할 때는 따뜻한 물을 한 모금 마신 뒤 편안한 음역대로 시작하세요.",
+        videos: [
+          { label: "성대 노화 원리", t: 1429, ts: "23:49" },
+          { label: "허밍 연습법", t: 1450, ts: "24:10" }
+        ]
+      },
+      // --- Weekly Routines ---
+      {
+        id: "glute_workout",
+        group: "antiaging",
+        emoji: "🍑",
+        name: "엉덩이(둔근) 근력 운동 (주 6회 · 고강도 1~2회)",
+        shortName: "둔근 근력 운동",
+        dose: "주 6회 10분 (고강도 1~2회)",
+        slot: "weekly",
+        type: "weekly_glute",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["허리 통증 예방", "케틀벨 30회", "고강도 자극"],
+        benefit: "주 6회 하루 10분 정도(가벼운 강도 4회 + 다리가 떨릴 정도의 강한 강도 주 1~2회) 케틀벨 등을 활용해 둔근을 자극하세요. 허리 통증 예방과 전신 활력, 체형 유지의 핵심입니다.",
+        science: "운동 후 '개운한 정도'에서 멈추지 말고 주 1~2회는 근육에 미세 손상이 생겨 회복·성장할 만큼 강도를 높여야 몸이 실제로 변합니다.",
+        tip: "케틀벨 동작 포인트: 발을 골반 너비로 벌리고 허리는 곧게 편 채 고정한 뒤, 엉덩이만 뒤로 밀며 늘렸다가 수축하는 느낌으로 30회 반복하세요.",
+        caution: "허리가 둥글게 말리지 않도록 복부에 힘을 주고 고관절(엉덩이) 접힘에 집중하세요.",
+        videos: [
+          { label: "둔근 운동 중요성", t: 960, ts: "16:00" },
+          { label: "주 6회 루틴 구성", t: 1023, ts: "17:03" },
+          { label: "고강도 자극 원리", t: 1127, ts: "18:47" },
+          { label: "케틀벨 30회 포인트", t: 1217, ts: "20:17" }
+        ]
+      },
+      {
         id: "epsom_footbath",
-        num: 1,
+        group: "nutrition",
         emoji: "🛁",
         name: "매주 엡솜염 족욕하기",
         shortName: "엡솜염 족욕",
@@ -1290,6 +1551,77 @@
         science: "따뜻한 족욕으로 말초 혈액순환이 원활해지고 부교감신경이 활성화되어 입면과 숙면에 긍정적입니다.",
         tip: "38~40°C 따뜻한 물에 엡솜염을 풀어 15~20분 담근 뒤, 발을 잘 닦고 보습제를 바르세요.",
         caution: "당뇨병성 신경병증, 발에 상처가 있거나 심한 하지정맥류가 있다면 너무 뜨거운 물은 피하세요."
+      },
+      {
+        id: "body_volume_check",
+        group: "antiaging",
+        emoji: "📏",
+        name: "주간 신체 사이즈 & 근육 볼륨 확인",
+        shortName: "사이즈·근육 볼륨",
+        dose: "주 1회 거울·사이즈 체크",
+        slot: "weekly",
+        type: "weekly_body",
+        enabled: true,
+        challengeDays: 0,
+        tags: ["근육 볼륨", "근탄성", "오젬픽 페이스 예방"],
+        benefit: "체중계 숫자에만 매달리지 말고 주 1회 신체 사이즈와 근육 볼륨·탄성을 확인하세요. 체중이 같아도 골격과 근육량이 변하면 체형이 무너집니다.",
+        science: "주름 하나 펴는 것보다 근육의 볼륨과 근탄성을 지키는 것이 동안·체형 유지의 핵심입니다. 감량 시에는 반드시 근력 운동을 병행해 얼굴이 퀭해지는 것을 막으세요.",
+        tip: "매주 같은 요일 아침, 바지·상의 핏과 힙·어깨·얼굴 라인의 탄력을 가볍게 기록해 보세요.",
+        caution: "단기간 체중 숫자 변동(수분량)에 일희일비하지 마세요.",
+        videos: [
+          { label: "사이즈·근육 볼륨", t: 907, ts: "15:07" },
+          { label: "근탄성이 핵심", t: 947, ts: "15:47" }
+        ]
+      }
+    ];
+
+    const CORE_PRINCIPLES = [
+      {
+        id: "p_filler_vs_moisture",
+        title: "시술은 '채우는 필러'보다 '수분 주사' 위주로 선택",
+        desc: "30세 이후 진피층에 골이 지기 시작하면 필러가 흡수되며 굴곡이 생길 수 있습니다. 가성비와 노화 예방 측면에서는 수분 주사가 권장됩니다.",
+        videos: [
+          { label: "수분 주사 권장", t: 398, ts: "06:38" },
+          { label: "진피층 굴곡 주의", t: 409, ts: "06:49" },
+          { label: "가성비·예방", t: 443, ts: "07:23" }
+        ]
+      },
+      {
+        id: "p_aging_cliff",
+        title: "급노화 시기(44세 · 60세 전후) 계단식 노화 대비",
+        desc: "노화는 서서히가 아니라 계단식으로 찾아옵니다. 스탠퍼드대 연구 기준 체내 단백질 변성이 급격히 일어나는 44세와 60세 전후를 집중 관리 시기로 인지하세요.",
+        videos: [
+          { label: "스탠퍼드대 연구", t: 516, ts: "08:36" },
+          { label: "44·60세 대비", t: 525, ts: "08:45" }
+        ]
+      },
+      {
+        id: "p_diet_strength",
+        title: "체중 감량 시 반드시 '근력 운동' 병행하기",
+        desc: "성호르몬 감소로 지방은 복부에 몰리지만 빠질 때는 얼굴·팔다리 등 전신에서 빠져 '오젬픽 페이스'처럼 퀭해질 수 있습니다. 지방이 빠진 자리를 근육으로 채워야 합니다.",
+        videos: [
+          { label: "전신 지방 감소", t: 674, ts: "11:14" },
+          { label: "근력 병행 필수", t: 693, ts: "11:33" }
+        ]
+      },
+      {
+        id: "p_muscle_volume",
+        title: "체중계 숫자 대신 '신체 사이즈와 근육 볼륨' 보기",
+        desc: "체중이 같아도 골격과 근육량이 줄면 체형이 무너집니다. 주름 하나 펴는 것보다 근육의 볼륨과 근탄성을 지키는 것이 진짜 저속노화의 핵심입니다.",
+        videos: [
+          { label: "사이즈 확인", t: 907, ts: "15:07" },
+          { label: "근탄성 핵심", t: 947, ts: "15:47" }
+        ]
+      },
+      {
+        id: "p_glute_intensity",
+        title: "운동은 '개운함' 넘어 주 1~2회 고강도 자극 주기",
+        desc: "주 6회 하루 10분 둔근 운동 중 주 1~2회는 다리가 떨릴 만큼 강도를 높여 미세 손상 후 회복·성장이 일어나야 몸이 바뀝니다.",
+        videos: [
+          { label: "주 6회 구성", t: 1023, ts: "17:03" },
+          { label: "고강도 원리", t: 1127, ts: "18:47" },
+          { label: "케틀벨 30회", t: 1217, ts: "20:17" }
+        ]
       }
     ];
 
@@ -1308,18 +1640,31 @@
     ];
 
     const SLOTS = [
-      { id: "morning", title: "🌅 아침 시작", subtitle: "기상 직후 · 커피 전" },
-      { id: "meal", title: "🍽️ 식사 루틴", subtitle: "매 끼니 · 식사와 함께" },
-      { id: "afternoon", title: "☀️ 오후 · 데일리", subtitle: "간식 · 하루 정량" }
+      { id: "morning", title: "🌅 아침 시작", group: "nutrition" },
+      { id: "beauty", title: "✨ 피부 · 아침 5분 림프", group: "antiaging" },
+      { id: "meal", title: "🍽️ 식사 루틴", group: "nutrition" },
+      { id: "afternoon", title: "☀️ 오후 · 데일리", group: "nutrition" },
+      { id: "body", title: "🏃‍♀️ 자세 · 목소리 관리", group: "antiaging" }
     ];
 
     function mergeHabits(saved) {
-      const list = Array.isArray(saved) ? saved.map(h => ({ ...h })) : [];
-      const ids = new Set(list.map(h => h.id));
+      const savedMap = new Map(Array.isArray(saved) ? saved.map(h => [h.id, h]) : []);
+      const merged = [];
+      // Keep canonical ordering of DEFAULT_HABITS while preserving user's enabled toggle
       DEFAULT_HABITS.forEach(def => {
-        if (!ids.has(def.id)) list.push(JSON.parse(JSON.stringify(def)));
+        const prev = savedMap.get(def.id);
+        const item = JSON.parse(JSON.stringify(def));
+        if (prev && typeof prev.enabled === "boolean") item.enabled = prev.enabled;
+        merged.push(item);
+        savedMap.delete(def.id);
       });
-      return list;
+      // Append any custom user-created habits
+      savedMap.forEach(custom => {
+        if (custom && custom.isCustom) {
+          merged.push({ group: custom.group || "nutrition", ...custom });
+        }
+      });
+      return merged;
     }
 
     function loadState() {
@@ -1331,6 +1676,7 @@
             return {
               flaxGoal: parsed.flaxGoal || 2,
               habits: mergeHabits(parsed.habits),
+              principlesAck: parsed.principlesAck || {},
               logs: parsed.logs || {}
             };
           }
@@ -1339,6 +1685,7 @@
       return {
         flaxGoal: 2,
         habits: JSON.parse(JSON.stringify(DEFAULT_HABITS)),
+        principlesAck: {},
         logs: {}
       };
     }
@@ -1356,22 +1703,21 @@
       return `${yr}${d.getMonth() + 1}월 ${d.getDate()}일 (${dow})`;
     };
 
-    // Monday-based week keys for a given dateKey
     function getWeekKeys(dateKey) {
       const d = parseKey(dateKey);
-      const day = d.getDay(); // 0=Sun..6=Sat
+      const day = d.getDay();
       const diffToMon = day === 0 ? -6 : 1 - day;
       const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMon);
       const keys = [];
       for (let i = 0; i < 7; i++) {
-        const cur = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
-        keys.push(toDateKey(cur));
+        keys.push(toDateKey(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
       }
       return keys;
     }
 
     let selectedDate = toDateKey(new Date());
     let calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let activeFilter = "all"; // all | nutrition | antiaging
     let expandedId = null;
     let resetConfirmTimer = null;
     let toastTimer = null;
@@ -1382,29 +1728,31 @@
 
     function ensureLog(k) {
       if (!state.logs[k]) {
-        state.logs[k] = { checked: {}, flaxMeals: [], nutCount: 0, mood: "", note: "" };
+        state.logs[k] = { checked: {}, flaxMeals: [], nutCount: 0, lymphSteps: [], glute: "", mood: "", note: "" };
       }
       const l = state.logs[k];
       if (!l.checked) l.checked = {};
       if (!Array.isArray(l.flaxMeals)) l.flaxMeals = [];
       if (typeof l.nutCount !== "number") l.nutCount = 0;
+      if (!Array.isArray(l.lymphSteps)) l.lymphSteps = [];
+      if (typeof l.glute !== "string") l.glute = "";
       if (typeof l.mood !== "string") l.mood = "";
       if (typeof l.note !== "string") l.note = "";
       return l;
     }
 
-    const dailyHabits = () => state.habits.filter(h => h.enabled && h.type !== "weekly");
-    const weeklyHabit = () => state.habits.find(h => h.id === "epsom_footbath");
+    const isWeeklyType = t => t === "weekly" || t === "weekly_glute" || t === "weekly_body";
+    const dailyHabits = (group = "all") =>
+      state.habits.filter(h => h.enabled && !isWeeklyType(h.type) && (group === "all" || h.group === group));
+    const findHabit = id => state.habits.find(h => h.id === id);
 
     function isHabitDone(habit, dateKey) {
       const log = state.logs[dateKey];
       if (!log) return false;
-      if (habit.type === "meals") {
-        return (log.flaxMeals || []).length >= state.flaxGoal;
-      }
-      if (habit.type === "nuts") {
-        return (log.nutCount || 0) >= 2;
-      }
+      if (habit.type === "meals") return (log.flaxMeals || []).length >= state.flaxGoal;
+      if (habit.type === "nuts") return (log.nutCount || 0) >= 2;
+      if (habit.type === "steps") return (log.lymphSteps || []).length >= LYMPH_STEPS.length;
+      if (habit.type === "weekly_glute") return log.glute === "light" || log.glute === "intense";
       return Boolean(log.checked && log.checked[habit.id]);
     }
 
@@ -1415,31 +1763,47 @@
         const n = (log.flaxMeals || []).length;
         return n > 0 && n < state.flaxGoal;
       }
-      if (habit.type === "nuts") {
-        return (log.nutCount || 0) === 1;
+      if (habit.type === "nuts") return (log.nutCount || 0) === 1;
+      if (habit.type === "steps") {
+        const n = (log.lymphSteps || []).length;
+        return n > 0 && n < LYMPH_STEPS.length;
       }
       return false;
     }
 
-    function dayCompletion(dateKey) {
-      const list = dailyHabits();
+    function dayCompletion(dateKey, group = "all") {
+      const list = dailyHabits(group);
       if (!list.length) return { done: 0, total: 0, pct: 0 };
       const done = list.filter(h => isHabitDone(h, dateKey)).length;
       return { done, total: list.length, pct: Math.round((done / list.length) * 100) };
     }
 
     function getWeekFootbathDays(dateKey) {
-      const weekKeys = getWeekKeys(dateKey);
-      return weekKeys.filter(k => Boolean(state.logs[k]?.checked?.epsom_footbath));
+      return getWeekKeys(dateKey).filter(k => Boolean(state.logs[k]?.checked?.epsom_footbath));
+    }
+
+    function getWeekGluteStats(dateKey) {
+      const keys = getWeekKeys(dateKey);
+      let light = 0, intense = 0;
+      keys.forEach(k => {
+        const g = state.logs[k]?.glute;
+        if (g === "light") light++;
+        else if (g === "intense") intense++;
+      });
+      return { light, intense, total: light + intense };
+    }
+
+    function getWeekBodyCheckDays(dateKey) {
+      return getWeekKeys(dateKey).filter(k => Boolean(state.logs[k]?.checked?.body_volume_check));
     }
 
     function calcStreak() {
       const today = toDateKey(new Date());
-      let cur = dayCompletion(today).pct >= 80 ? today : addDays(today, -1);
+      let cur = dayCompletion(today).pct >= 70 ? today : addDays(today, -1);
       let streak = 0;
       for (let i = 0; i < 365; i++) {
         const c = dayCompletion(cur);
-        if (c.total > 0 && c.pct >= 80) {
+        if (c.total > 0 && c.pct >= 70) {
           streak++;
           cur = addDays(cur, -1);
         } else break;
@@ -1455,11 +1819,28 @@
       return Object.values(state.logs).reduce((acc, l) => acc + ((l.flaxMeals || []).length), 0);
     }
 
+    function countTotalGlutes() {
+      return Object.values(state.logs).filter(l => l.glute === "light" || l.glute === "intense").length;
+    }
+
     const esc = s => String(s || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+
+    function renderVideoPills(videos) {
+      if (!videos || !videos.length) return "";
+      return `
+        <div class="yt-links">
+          ${videos.map(v => `
+            <a class="yt-pill" href="${YT_BASE}${v.t}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">
+              ▶ ${esc(v.ts)} ${esc(v.label)}
+            </a>
+          `).join("")}
+        </div>
+      `;
+    }
 
     function toast(msg) {
       const el = document.getElementById("toast");
@@ -1477,8 +1858,8 @@
       jump.textContent = selectedDate === todayKey ? "오늘" : "오늘로";
       jump.classList.toggle("is-today", selectedDate === todayKey);
 
-      const { done, total, pct } = dayCompletion(selectedDate);
-      const circ = 2 * Math.PI * 26; // 163.36
+      const { done, total, pct } = dayCompletion(selectedDate, activeFilter);
+      const circ = 2 * Math.PI * 26;
       const fg = document.getElementById("ringFg");
       fg.style.strokeDasharray = circ.toFixed(2);
       fg.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
@@ -1491,32 +1872,41 @@
       else if (done > 0) statusEl.textContent = "좋은 시작이에요, 하나씩 챙겨봐요";
       else statusEl.textContent = "오늘 루틴을 시작해 보세요";
 
-      document.getElementById("heroCount").textContent = `데일리 ${done} / ${total} 완료`;
+      const filterLabel = activeFilter === "nutrition" ? "식습관" : activeFilter === "antiaging" ? "피부·자세" : "데일리";
+      document.getElementById("heroCount").textContent = `${filterLabel} ${done} / ${total} 완료`;
       document.getElementById("streakPill").textContent = `🔥 ${calcStreak()}일 연속`;
 
+      // Weekly badges in hero
+      const gluteH = findHabit("glute_workout");
+      const gluteStats = getWeekGluteStats(selectedDate);
+      const gBadge = document.getElementById("heroGluteBadge");
+      if (gluteH && gluteH.enabled) {
+        gBadge.classList.remove("hidden");
+        gBadge.className = `status-badge ${gluteStats.total >= 6 && gluteStats.intense >= 1 ? "glute-done" : ""}`;
+        gBadge.textContent = `🍑 둔근 ${gluteStats.total}/6 (고강도 ${gluteStats.intense})`;
+      } else gBadge.classList.add("hidden");
+
+      const epsom = findHabit("epsom_footbath");
       const weekDoneDays = getWeekFootbathDays(selectedDate);
       const wBadge = document.getElementById("heroWeeklyBadge");
-      const epsom = weeklyHabit();
       if (epsom && epsom.enabled) {
         wBadge.classList.remove("hidden");
-        if (weekDoneDays.length > 0) {
-          wBadge.className = "status-badge done";
-          wBadge.textContent = `🛁 이번 주 족욕 완료 (${weekDoneDays.length}회)`;
-        } else {
-          wBadge.className = "status-badge";
-          wBadge.textContent = "🛁 이번 주 족욕 전";
-        }
-      } else {
-        wBadge.classList.add("hidden");
-      }
+        wBadge.className = `status-badge ${weekDoneDays.length > 0 ? "spa-done" : ""}`;
+        wBadge.textContent = weekDoneDays.length > 0 ? `🛁 족욕 ${weekDoneDays.length}회` : "🛁 족욕 전";
+      } else wBadge.classList.add("hidden");
+
+      // Filter pills active state
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === activeFilter);
+      });
 
       // Render daily slots
-      const list = dailyHabits();
-      const log = state.logs[selectedDate] || { checked: {}, flaxMeals: [], nutCount: 0, mood: "", note: "" };
+      const list = dailyHabits(activeFilter);
+      const log = state.logs[selectedDate] || { checked: {}, flaxMeals: [], nutCount: 0, lymphSteps: [], glute: "", mood: "", note: "" };
       const container = document.getElementById("checklistContainer");
 
       if (!list.length) {
-        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:28px;">표시할 데일리 루틴이 없습니다.<br><button class="text-btn" style="margin-top:8px;" onclick="switchTab('challenges')">루틴 관리로 이동 →</button></div>`;
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:26px;">표시할 데일리 루틴이 없습니다.<br><button class="text-btn" style="margin-top:8px;" onclick="switchTab('challenges')">루틴 관리로 이동 →</button></div>`;
       } else {
         container.innerHTML = SLOTS.map(slot => {
           const items = list.filter(h => h.slot === slot.id);
@@ -1529,7 +1919,7 @@
               <div class="slot-head">
                 <div class="slot-left">
                   <span class="slot-title">${slot.title}</span>
-                  <span class="slot-count">${slotDone}/${items.length}</span>
+                  <span class="slot-count ${slot.group === "antiaging" ? "rose" : ""}">${slotDone}/${items.length}</span>
                 </div>
                 <button class="text-btn" onclick="toggleSlot('${slot.id}', ${!allDone})">${allDone ? "해제" : "모두 체크"}</button>
               </div>
@@ -1541,9 +1931,66 @@
         }).join("");
       }
 
+      // Render Weekly Glute Workout Card
+      const gluteContainer = document.getElementById("gluteCardContainer");
+      if (gluteH && gluteH.enabled && (activeFilter === "all" || activeFilter === "antiaging")) {
+        const weekKeys = getWeekKeys(selectedDate);
+        const dowLabels = ["월", "화", "수", "목", "금", "토", "일"];
+        const curG = log.glute || "";
+        const isOpen = expandedId === gluteH.id;
+        gluteContainer.innerHTML = `
+          <div class="card glute-card">
+            <div class="slot-head">
+              <div class="slot-left">
+                <span class="slot-title">🍑 주간 엉덩이(둔근) 근력 운동</span>
+                <span class="slot-count glute">${gluteStats.total}/6회 · 고강도 ${gluteStats.intense}회</span>
+              </div>
+              <button class="info-btn ${isOpen ? "open" : ""}" onclick="toggleDetail('${gluteH.id}')" aria-label="둔근 운동 가이드">ⓘ</button>
+            </div>
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:2px;">
+              주 6회 하루 10분 (가벼운 강도 4회 + 다리가 떨리는 고강도 주 1~2회 · 케틀벨 30회)
+            </div>
+            <div class="week-dots">
+              ${weekKeys.map((wk, idx) => {
+                const g = state.logs[wk]?.glute || "";
+                const dNum = parseKey(wk).getDate();
+                const mark = g === "intense" ? "🔥" : g === "light" ? "✓" : dNum;
+                return `
+                  <button class="week-day glute-day ${g} ${wk === selectedDate ? "selected" : ""}"
+                    onclick="cycleGluteOnDate('${wk}')"
+                    title="${fmtDate(wk)} 둔근 운동 (탭하여 가벼움/고강도/해제 전환)">
+                    <div class="week-dow">${dowLabels[idx]}</div>
+                    <div class="week-mark">${mark}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="spa-action-row">
+              <button class="glute-btn ${curG === "light" ? "active-light" : ""}" onclick="setGluteOnDate('${selectedDate}', '${curG === "light" ? "" : "light"}')">
+                ${curG === "light" ? "✓ 가벼운 강도 (10분)" : "🌿 가벼운 강도 (10분)"}
+              </button>
+              <button class="glute-btn ${curG === "intense" ? "active-intense" : ""}" onclick="setGluteOnDate('${selectedDate}', '${curG === "intense" ? "" : "intense"}')">
+                ${curG === "intense" ? "🔥 고강도 완료!" : "🔥 고강도 (다리 떨림)"}
+              </button>
+            </div>
+            ${isOpen ? `
+              <div class="item-detail" style="padding-left:4px;margin-top:10px;">
+                <div class="detail-benefit">${esc(gluteH.benefit)}</div>
+                <div class="detail-science">🔬 ${esc(gluteH.science)}</div>
+                <div class="detail-tip">💡 ${esc(gluteH.tip)}</div>
+                <div class="detail-caution">⚠️ ${esc(gluteH.caution)}</div>
+                ${renderVideoPills(gluteH.videos)}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else {
+        gluteContainer.innerHTML = "";
+      }
+
       // Render Weekly Epsom Salt Footbath Card
       const weeklyContainer = document.getElementById("weeklyCardContainer");
-      if (epsom && epsom.enabled) {
+      if (epsom && epsom.enabled && (activeFilter === "all" || activeFilter === "nutrition")) {
         const weekKeys = getWeekKeys(selectedDate);
         const dowLabels = ["월", "화", "수", "목", "금", "토", "일"];
         const isTodayFootbath = Boolean(log.checked && log.checked.epsom_footbath);
@@ -1593,6 +2040,44 @@
         weeklyContainer.innerHTML = "";
       }
 
+      // Render Weekly Body Volume Check Card
+      const bodyCheck = findHabit("body_volume_check");
+      const bodyCheckContainer = document.getElementById("bodyCheckCardContainer");
+      if (bodyCheck && bodyCheck.enabled && (activeFilter === "all" || activeFilter === "antiaging")) {
+        const weekBodyDays = getWeekBodyCheckDays(selectedDate);
+        const isTodayBody = Boolean(log.checked && log.checked.body_volume_check);
+        const isOpen = expandedId === bodyCheck.id;
+        bodyCheckContainer.innerHTML = `
+          <div class="card body-check-card">
+            <div class="slot-head" style="margin-bottom:6px;">
+              <div class="slot-left">
+                <span class="slot-title">📏 주간 체형 · 근육 볼륨 점검</span>
+                <span class="slot-count rose">${weekBodyDays.length > 0 ? "이번 주 확인 완료" : "주 1회 권장"}</span>
+              </div>
+              <button class="info-btn ${isOpen ? "open" : ""}" onclick="toggleDetail('${bodyCheck.id}')" aria-label="체형 체크 가이드">ⓘ</button>
+            </div>
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+              체중계 숫자 대신 옷 핏·신체 사이즈와 근육 볼륨·근탄성을 확인하세요.
+            </div>
+            <div class="spa-action-row">
+              <button class="rose-btn ${isTodayBody ? "done" : ""}" onclick="toggleBodyCheckOnDate('${selectedDate}')">
+                ${isTodayBody ? "✓ 오늘 사이즈·근육 볼륨 확인 완료!" : "📏 오늘 사이즈·근육 볼륨 확인 체크"}
+              </button>
+            </div>
+            ${isOpen ? `
+              <div class="item-detail" style="padding-left:4px;margin-top:10px;">
+                <div class="detail-benefit">${esc(bodyCheck.benefit)}</div>
+                <div class="detail-science">🔬 ${esc(bodyCheck.science)}</div>
+                <div class="detail-tip">💡 ${esc(bodyCheck.tip)}</div>
+                ${renderVideoPills(bodyCheck.videos)}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else {
+        bodyCheckContainer.innerHTML = "";
+      }
+
       // Render Mood & Note
       document.getElementById("moodRow").innerHTML = MOODS.map(m => `
         <button class="mood-btn ${log.mood === m.id ? "active" : ""}" onclick="toggleMood('${m.id}')">${m.label}</button>
@@ -1632,6 +2117,16 @@
             <span class="selenium-note">${selText}</span>
           </div>
         `;
+      } else if (h.type === "steps") {
+        const steps = log.lymphSteps || [];
+        extraHtml = `
+          <div class="sub-controls" onclick="event.stopPropagation()">
+            ${LYMPH_STEPS.map(st => {
+              const on = steps.includes(st.key);
+              return `<button class="mini-chip ${on ? "on" : ""}" onclick="toggleLymphStep('${st.key}')" title="${esc(st.desc)}">${on ? "✓ " : ""}${st.label}</button>`;
+            }).join("")}
+          </div>
+        `;
       }
 
       const challengeCount = h.challengeDays > 0 ? countCompletedDays(h) : 0;
@@ -1642,6 +2137,16 @@
       const cautionBadge = h.id === "brazil_nuts"
         ? `<span class="tag warn">⚠️ 과섭취 주의</span>`
         : "";
+
+      const videoBadge = h.videos && h.videos.length
+        ? `<span class="tag rose-tag">▶ 영상 ${h.videos[0].ts}</span>`
+        : "";
+
+      const stepListHtml = h.type === "steps" ? `
+        <ol class="step-guide-list">
+          ${LYMPH_STEPS.map(st => `<li><strong>${esc(st.label.replace(/^\d+\.\s*/, ""))}</strong>: ${esc(st.desc)}</li>`).join("")}
+        </ol>
+      ` : "";
 
       return `
         <div class="item-wrap ${done ? "checked" : partial ? "partial" : ""}">
@@ -1655,6 +2160,7 @@
                 <span class="tag">${esc(h.dose)}</span>
                 ${challengeTag}
                 ${cautionBadge}
+                ${videoBadge}
               </div>
               ${extraHtml}
             </div>
@@ -1663,9 +2169,11 @@
           ${isOpen ? `
             <div class="item-detail">
               <div class="detail-benefit">${esc(h.benefit)}</div>
+              ${stepListHtml}
               ${h.science ? `<div class="detail-science">🔬 ${esc(h.science)}</div>` : ""}
               ${h.tip ? `<div class="detail-tip">💡 ${esc(h.tip)}</div>` : ""}
               ${h.caution ? `<div class="detail-caution">⚠️ ${esc(h.caution)}</div>` : ""}
+              ${renderVideoPills(h.videos)}
             </div>
           ` : ""}
         </div>
@@ -1691,20 +2199,25 @@
         `;
       }).join("");
 
-      const pumpkin = state.habits.find(h => h.id === "pumpkin_seeds");
-      const epsom = weeklyHabit();
-      const pumpkinDays = pumpkin ? countCompletedDays(pumpkin) : 0;
+      const lymph = findHabit("lymph_massage");
+      const epsom = findHabit("epsom_footbath");
+      const lymphDays = lymph ? countCompletedDays(lymph) : 0;
       const flaxTotal = countTotalFlaxMeals();
+      const gluteTotal = countTotalGlutes();
       const epsomTotal = epsom ? countCompletedDays(epsom) : 0;
 
       document.getElementById("otherStats").innerHTML = `
         <div class="stat-box">
-          <div class="stat-val">${pumpkinDays}일</div>
-          <div class="stat-lbl">🎃 호박씨 누적</div>
+          <div class="stat-val">${lymphDays}일</div>
+          <div class="stat-lbl">💆‍♀️ 림프 관리</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${gluteTotal}회</div>
+          <div class="stat-lbl">🍑 둔근 운동</div>
         </div>
         <div class="stat-box">
           <div class="stat-val">${flaxTotal}끼</div>
-          <div class="stat-lbl">🌾 아마씨 총 섭취</div>
+          <div class="stat-lbl">🌾 아마씨 섭취</div>
         </div>
         <div class="stat-box">
           <div class="stat-val">${epsomTotal}회</div>
@@ -1712,7 +2225,31 @@
         </div>
       `;
 
-      const slotNames = { morning: "아침 시작", meal: "식사 루틴", afternoon: "오후·데일리", weekly: "주간 루틴" };
+      // Core principles
+      const ackCount = CORE_PRINCIPLES.filter(p => state.principlesAck[p.id]).length;
+      document.getElementById("principleCount").textContent = `${ackCount}/${CORE_PRINCIPLES.length}`;
+      document.getElementById("principleList").innerHTML = CORE_PRINCIPLES.map(p => {
+        const acked = Boolean(state.principlesAck[p.id]);
+        return `
+          <div class="principle-item ${acked ? "acked" : ""}">
+            <button class="p-check" onclick="togglePrinciple('${p.id}')" aria-label="원칙 숙지 체크">${acked ? "✓" : ""}</button>
+            <div class="p-body">
+              <div class="p-title" onclick="togglePrinciple('${p.id}')">${esc(p.title)}</div>
+              <div class="p-desc">${esc(p.desc)}</div>
+              ${renderVideoPills(p.videos)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const slotNames = {
+        morning: "아침 시작",
+        beauty: "피부·5분 림프",
+        meal: "식사 루틴",
+        afternoon: "오후·데일리",
+        body: "자세·목소리",
+        weekly: "주간 루틴"
+      };
       document.getElementById("manageList").innerHTML = state.habits.map(h => `
         <div class="manage-row">
           <div class="manage-info">
@@ -1737,10 +2274,7 @@
       const first = new Date(y, m, 1).getDay();
       const days = new Date(y, m + 1, 0).getDate();
 
-      let perfectDays = 0;
-      let activeDays = 0;
-      let pctSum = 0;
-      let monthEpsom = 0;
+      let perfectDays = 0, activeDays = 0, pctSum = 0, monthEpsom = 0, monthGlute = 0;
 
       let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
       for (let i = 0; i < first; i++) html += `<div class="cal-cell empty"></div>`;
@@ -1749,15 +2283,22 @@
         const k = toDateKey(new Date(y, m, day));
         const { pct, done } = dayCompletion(k);
         const hasSpa = Boolean(state.logs[k]?.checked?.epsom_footbath);
+        const g = state.logs[k]?.glute || "";
         if (hasSpa) monthEpsom++;
+        if (g === "light" || g === "intense") monthGlute++;
         if (done > 0) { activeDays++; pctSum += pct; }
         if (pct === 100 && done > 0) perfectDays++;
 
         const lvl = (pct === 100 && done > 0) ? "lvl-3" : pct >= 50 ? "lvl-2" : done > 0 ? "lvl-1" : "";
+        const dots = [];
+        if (g === "light") dots.push(`<span class="cal-dot glute-light" title="둔근 가벼운 운동"></span>`);
+        if (g === "intense") dots.push(`<span class="cal-dot glute-intense" title="둔근 고강도 운동"></span>`);
+        if (hasSpa) dots.push(`<span class="cal-dot spa" title="엡솜염 족욕 완료"></span>`);
+
         html += `
           <div class="cal-cell ${lvl} ${k === selectedDate ? "sel" : ""}" onclick="selectCalDate('${k}')">
             <span>${day}</span>
-            ${hasSpa ? `<span class="cal-spa-dot" title="엡솜염 족욕 완료"></span>` : ""}
+            ${dots.length ? `<span class="cal-dots">${dots.join("")}</span>` : ""}
           </div>
         `;
       }
@@ -1767,30 +2308,34 @@
       document.getElementById("monthStats").innerHTML = `
         <div class="stat-box">
           <div class="stat-val">${perfectDays}일</div>
-          <div class="stat-lbl">100% 완벽 달성</div>
+          <div class="stat-lbl">100% 달성</div>
         </div>
         <div class="stat-box">
           <div class="stat-val">${avgPct}%</div>
-          <div class="stat-lbl">기록일 평균 달성</div>
+          <div class="stat-lbl">평균 달성률</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${monthGlute}회</div>
+          <div class="stat-lbl">이달 둔근 운동</div>
         </div>
         <div class="stat-box">
           <div class="stat-val">${monthEpsom}회</div>
-          <div class="stat-lbl">이달 엡솜염 족욕</div>
+          <div class="stat-lbl">이달 족욕</div>
         </div>
       `;
 
-      // Selected day summary
       const c = dayCompletion(selectedDate);
       const log = state.logs[selectedDate];
       const moodObj = MOODS.find(x => x.id === log?.mood);
       const spaDone = Boolean(log?.checked?.epsom_footbath);
+      const gText = log?.glute === "intense" ? " · 🔥 둔근 고강도" : log?.glute === "light" ? " · 🍑 둔근 가벼움" : "";
       document.getElementById("calDayPreview").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
           <strong style="color:var(--text);">${fmtDate(selectedDate)}</strong>
           <button class="text-btn" onclick="jumpDate('${selectedDate}')">이 날짜 체크하기 →</button>
         </div>
         <div>
-          데일리 ${c.done}/${c.total} 완료 (${c.pct}%)${spaDone ? " · 🛁 족욕 완료" : ""}${moodObj ? ` · ${moodObj.label}` : ""}
+          데일리 ${c.done}/${c.total} 완료 (${c.pct}%)${gText}${spaDone ? " · 🛁 족욕" : ""}${moodObj ? ` · ${moodObj.label}` : ""}
         </div>
         ${log?.note ? `<div style="margin-top:4px;color:var(--text);">"${esc(log.note)}"</div>` : ""}
       `;
@@ -1798,12 +2343,12 @@
 
     /* ---------- ACTIONS ---------- */
     function checkAllDoneToast() {
-      const c = dayCompletion(selectedDate);
-      if (c.total > 0 && c.pct === 100) toast("🎉 오늘 6가지 데일리 루틴 모두 완료!");
+      const c = dayCompletion(selectedDate, activeFilter);
+      if (c.total > 0 && c.pct === 100) toast("🎉 오늘 데일리 루틴 모두 완료!");
     }
 
     function toggleHabit(id) {
-      const h = state.habits.find(x => x.id === id);
+      const h = findHabit(id);
       if (!h) return;
       const log = ensureLog(selectedDate);
       const wasDone = isHabitDone(h, selectedDate);
@@ -1812,6 +2357,8 @@
         log.flaxMeals = wasDone ? [] : MEAL_KEYS.slice(0, state.flaxGoal).map(m => m.key);
       } else if (h.type === "nuts") {
         log.nutCount = wasDone ? 0 : 2;
+      } else if (h.type === "steps") {
+        log.lymphSteps = wasDone ? [] : LYMPH_STEPS.map(s => s.key);
       } else {
         log.checked[id] = !wasDone;
       }
@@ -1853,6 +2400,35 @@
       }
     }
 
+    function toggleLymphStep(stepKey) {
+      const log = ensureLog(selectedDate);
+      const wasDone = log.lymphSteps.length >= LYMPH_STEPS.length;
+      const idx = log.lymphSteps.indexOf(stepKey);
+      if (idx >= 0) log.lymphSteps.splice(idx, 1);
+      else log.lymphSteps.push(stepKey);
+      save();
+      renderToday();
+      if (!wasDone && log.lymphSteps.length >= LYMPH_STEPS.length) {
+        toast("💆‍♀️ 아침 5분 얼굴·림프 4단계 완료!");
+        checkAllDoneToast();
+      }
+    }
+
+    function setGluteOnDate(dateKey, mode) {
+      const log = ensureLog(dateKey);
+      log.glute = mode;
+      save();
+      renderToday();
+      if (mode === "light") toast("🌿 둔근 가벼운 강도 10분 완료!");
+      else if (mode === "intense") toast("🔥 둔근 고강도 자극 완료! 근육 성장 시작");
+    }
+
+    function cycleGluteOnDate(dateKey) {
+      const log = ensureLog(dateKey);
+      const next = log.glute === "" ? "light" : log.glute === "light" ? "intense" : "";
+      setGluteOnDate(dateKey, next);
+    }
+
     function toggleFootbathOnDate(dateKey) {
       const log = ensureLog(dateKey);
       const next = !log.checked.epsom_footbath;
@@ -1862,16 +2438,22 @@
       if (next) toast("🛁 엡솜염 족욕 완료! 편안한 밤 되세요");
     }
 
+    function toggleBodyCheckOnDate(dateKey) {
+      const log = ensureLog(dateKey);
+      const next = !log.checked.body_volume_check;
+      log.checked.body_volume_check = next;
+      save();
+      renderToday();
+      if (next) toast("📏 주간 신체 사이즈·근육 볼륨 확인 완료!");
+    }
+
     function toggleSlot(slotId, check) {
       const log = ensureLog(selectedDate);
-      dailyHabits().filter(h => h.slot === slotId).forEach(h => {
-        if (h.type === "meals") {
-          log.flaxMeals = check ? MEAL_KEYS.slice(0, state.flaxGoal).map(m => m.key) : [];
-        } else if (h.type === "nuts") {
-          log.nutCount = check ? 2 : 0;
-        } else {
-          log.checked[h.id] = check;
-        }
+      dailyHabits(activeFilter).filter(h => h.slot === slotId).forEach(h => {
+        if (h.type === "meals") log.flaxMeals = check ? MEAL_KEYS.slice(0, state.flaxGoal).map(m => m.key) : [];
+        else if (h.type === "nuts") log.nutCount = check ? 2 : 0;
+        else if (h.type === "steps") log.lymphSteps = check ? LYMPH_STEPS.map(s => s.key) : [];
+        else log.checked[h.id] = check;
       });
       save();
       renderToday();
@@ -1890,8 +2472,14 @@
       renderToday();
     }
 
+    function togglePrinciple(pid) {
+      state.principlesAck[pid] = !state.principlesAck[pid];
+      save();
+      renderChallenges();
+    }
+
     function setHabitEnabled(id, val) {
-      const h = state.habits.find(x => x.id === id);
+      const h = findHabit(id);
       if (!h) return;
       h.enabled = val;
       save();
@@ -1935,6 +2523,13 @@
 
     /* ---------- EVENT LISTENERS ---------- */
     document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll(".filter-pill").forEach(b => {
+      b.addEventListener("click", () => {
+        activeFilter = b.dataset.filter;
+        renderToday();
+      });
+    });
+
     document.getElementById("btnPrevDay").addEventListener("click", () => { selectedDate = addDays(selectedDate, -1); renderToday(); });
     document.getElementById("btnNextDay").addEventListener("click", () => { selectedDate = addDays(selectedDate, 1); renderToday(); });
     document.getElementById("btnJumpToday").addEventListener("click", () => { selectedDate = toDateKey(new Date()); renderToday(); });
@@ -1956,8 +2551,10 @@
       if (!name) return;
       const dose = document.getElementById("newSub").value.trim() || "매일 1회";
       const slot = document.getElementById("newSlot").value;
+      const group = (slot === "beauty" || slot === "body") ? "antiaging" : "nutrition";
       state.habits.push({
         id: "custom_" + Date.now(),
+        group,
         emoji: "🌿",
         name,
         shortName: name,
@@ -2013,6 +2610,7 @@
           state = {
             flaxGoal: p.flaxGoal || 2,
             habits: mergeHabits(p.habits),
+            principlesAck: p.principlesAck || {},
             logs: p.logs || {}
           };
           save();
@@ -2053,7 +2651,6 @@
       toast("기록이 초기화되었어요");
     });
 
-    // Initial render
     renderToday();
   </script>
 </body>
